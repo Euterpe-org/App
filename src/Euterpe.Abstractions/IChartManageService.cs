@@ -11,7 +11,6 @@ public interface IChartManageService
     Task DownloadChartAsync(string cid, IProgress<BatchProgress>? progress = null, CancellationToken cancellationToken = default);
     Task UpdateChartAsync(string cid, CancellationToken cancellationToken = default);
     Task RemoveChartAsync(string folderPath);
-    Task RefreshChartAsync(string folderPath);
 
     // Bulk operations
     Task<int> UpdateAllChartsAsync(CancellationToken cancellationToken = default);

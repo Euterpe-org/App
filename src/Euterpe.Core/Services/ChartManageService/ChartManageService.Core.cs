@@ -90,19 +90,6 @@ internal sealed partial class ChartManageService
         return Task.CompletedTask;
     }
 
-    private async Task RefreshChartCoreAsync(string folderPath)
-    {
-        var fullPath = Path.GetFullPath(folderPath);
-        var existing = _sourceCache.Items.FirstOrDefault(chart =>
-            string.Equals(Path.GetFullPath(chart.FolderPath), fullPath, StringComparison.OrdinalIgnoreCase));
-        if (existing is null)
-        {
-            return;
-        }
-
-        await CacheLocalChartAsync(existing.FolderPath, existing.Source).ConfigureAwait(false);
-    }
-
     private Task RemoveDelistedChartCoreAsync(string cid)
     {
         if (FindOnlineChartByCid(cid) is not { } chart)
