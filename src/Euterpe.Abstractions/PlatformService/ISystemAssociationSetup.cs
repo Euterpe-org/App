@@ -9,7 +9,7 @@ public interface ISystemAssociationSetup
     const string DeepLinkScheme = "euterpe";
 
     /// <summary>
-    ///     Register the deep link scheme and file type associations for the current platform.
+    ///     Register the deep link scheme for the current platform.
     /// </summary>
     /// <param name="processPath"></param>
     Task RegisterAsync(string processPath);

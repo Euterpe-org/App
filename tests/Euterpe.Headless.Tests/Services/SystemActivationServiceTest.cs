@@ -117,35 +117,6 @@ public sealed class SystemActivationServiceTest : HeadlessTest
         }
     });
 
-    [UnsafeAccessor(UnsafeAccessorKind.StaticMethod, Name = "GetEpkPath")]
-    private static extern string? InvokeGetEpkPath(SystemActivationService? service, string argument);
-
-    [Test]
-    public async Task GetEpkPath_RelativeEpkPath_ReturnsArgument()
-    {
-        await Assert.That(InvokeGetEpkPath(null, "foo.epk")).IsEqualTo("foo.epk");
-    }
-
-    [Test]
-    public async Task GetEpkPath_EpkFileUri_ReturnsLocalPathEndingInExtension()
-    {
-        var result = InvokeGetEpkPath(null, "file:///charts/foo.epk");
-
-        using var _ = Assert.Multiple();
-        await Assert.That(result).IsNotNull();
-        await Assert.That(result!).EndsWith(".epk");
-    }
-
-    [Test]
-    [Arguments("euterpe://mod/install/foo")]
-    [Arguments("http://example.com/charts/foo.epk")]
-    [Arguments("file:///charts/foo.txt")]
-    [Arguments("not-a-uri")]
-    public async Task GetEpkPath_NonEpk_ReturnsNull(string argument)
-    {
-        await Assert.That(InvokeGetEpkPath(null, argument)).IsNull();
-    }
-
     [UnsafeAccessor(UnsafeAccessorKind.StaticMethod, Name = "ShouldActivateWindow")]
     private static extern bool InvokeShouldActivateWindow(SystemActivationService? service, string query);
 

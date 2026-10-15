@@ -24,12 +24,6 @@ public sealed partial class SystemActivationService
             return;
         }
 
-        if (GetEpkPath(argument) is { } epkFilePath)
-        {
-            HandleEpkFile(epkFilePath);
-            return;
-        }
-
         Logger.LogWarning("Unhandled activation: {Argument}", argument);
     }
 

@@ -10,8 +10,6 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
     private const string DeepLinkDesktopFileName = $"{AppId}.desktop";
     private const string IconAssetName = "Icon.png";
     private const string IconHicolorSize = "256x256";
-    private const string EpkMimeType = "application/x-euterpe-epk";
-    private const string MimePackageFileName = $"{AppId}.xml";
 
     public async Task RegisterAsync(string processPath)
     {
@@ -23,7 +21,6 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
             Directory.CreateDirectory(applicationsPath);
 
             await ExtractIconAsync(localAppData).ConfigureAwait(false);
-            await InstallEpkMimeTypeAsync(localAppData).ConfigureAwait(false);
 
             var content =
                 $"""
@@ -32,7 +29,7 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
                  Name={AppName}
                  Exec="{processPath.EscapeDesktopExecArgument()}" %u
                  Icon={AppId}
-                 MimeType=x-scheme-handler/{ISystemAssociationSetup.DeepLinkScheme};{EpkMimeType};
+                 MimeType=x-scheme-handler/{ISystemAssociationSetup.DeepLinkScheme};
                  StartupWMClass={AppName}
                  Terminal=false
                  """;
@@ -40,7 +37,7 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
             await File.WriteAllTextAsync(desktopFilePath, content).ConfigureAwait(false);
 
             var result = await Cli.Wrap("xdg-mime")
-                .WithArguments(["default", DeepLinkDesktopFileName, $"x-scheme-handler/{ISystemAssociationSetup.DeepLinkScheme}", EpkMimeType])
+                .WithArguments(["default", DeepLinkDesktopFileName, $"x-scheme-handler/{ISystemAssociationSetup.DeepLinkScheme}"])
                 .WithValidation(CommandResultValidation.None)
                 .ExecuteBufferedAsync()
                 .ConfigureAwait(false);
@@ -51,7 +48,7 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
                 return;
             }
 
-            Logger.LogInformation("Registered deep link protocol and file association on Linux with process path: {ProcessPath}", processPath);
+            Logger.LogInformation("Registered deep link protocol on Linux with process path: {ProcessPath}", processPath);
         }
         catch (Exception ex)
         {
@@ -77,41 +74,6 @@ internal sealed class LinuxSystemAssociationSetup : ISystemAssociationSetup
         }
 
         Logger.LogInformation("Extracted application icon to {IconPath}", iconPath);
-    }
-
-    private async Task InstallEpkMimeTypeAsync(string localAppData)
-    {
-        var mimeDir = Path.Combine(localAppData, "mime");
-        var mimePackagesDir = Path.Combine(mimeDir, "packages");
-        var mimePackagePath = Path.Combine(mimePackagesDir, MimePackageFileName);
-
-        Directory.CreateDirectory(mimePackagesDir);
-
-        const string package = $"""
-                                <?xml version="1.0" encoding="UTF-8"?>
-                                <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-                                    <mime-type type="{EpkMimeType}">
-                                        <comment>{AppName} Manifest Pack</comment>
-                                        <glob pattern="*{ChartFiles.ManifestExtension}"/>
-                                    </mime-type>
-                                </mime-info>
-                                """;
-
-        await File.WriteAllTextAsync(mimePackagePath, package).ConfigureAwait(false);
-
-        var result = await Cli.Wrap("update-mime-database")
-            .WithArguments([mimeDir])
-            .WithValidation(CommandResultValidation.None)
-            .ExecuteBufferedAsync()
-            .ConfigureAwait(false);
-
-        if (result.ExitCode is not 0)
-        {
-            Logger.LogWarning("update-mime-database exited with code {ExitCode}: {StandardError}", result.ExitCode, result.StandardError);
-            return;
-        }
-
-        Logger.LogInformation("Installed EPK MIME type to {MimePackagePath}", mimePackagePath);
     }
 
     #region Injections
