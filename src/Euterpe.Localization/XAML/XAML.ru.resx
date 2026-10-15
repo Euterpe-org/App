@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>Master</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>Редактировать метаданные чарта локально</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>Офлайн-инструменты</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>Анализировать и отправлять чарты на сайте Euterpe (откроется в браузере)</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>Открыть</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>Назад</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>Добавить чартера</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>Исполнитель</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>Непрозрачность видео</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>Макс. BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>Мин. BPM</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>Описание</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>Файлы</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>Сообщение</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>Режим</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>Отображаемый уровень</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>Название композиции</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>Название латиницей</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>Безопасно для стрима</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>Сцена</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>Сцена (пасхалка)</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>Ключевые слова</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>Переменный темп</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>Обновить</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>Файлов: {0} · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>Заполни все обязательные поля для сохранения</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>Задай допустимый диапазон темпа (мин ≤ макс)</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>Добавить ключевое слово</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>Открыть manifest.epk чарта и изменить метаданные</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>Уровень</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>В папке чарта не хватает файлов: {0}</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>Новый EPK…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>Создать новый чарт из папки с ресурсами</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>Открыть файл EPK…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>Открыть папку</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>Сохранить</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>Сведения о чарте</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>Описание и поиск</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>Скрытая сложность</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>Основные сведения</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>Карты</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>Логи приложения</value>

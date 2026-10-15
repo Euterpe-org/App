@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>大觸</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>在本機編輯譜面的 manifest 中繼資料</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>離線工具</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>在 Euterpe 網站上分析、提交譜面（在瀏覽器中開啟）</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>開啟</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>返回</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>新增譜師</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>曲師</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>影片透明度</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>最高 BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>最低 BPM</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>簡介</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>檔案</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>訊息</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>模式</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>定數顯示覆寫</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>曲名</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>曲名（羅馬拼音）</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>適合直播</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>場景</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>彩蛋場景</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>搜尋關鍵字</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>變速</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>重新整理</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>{0} 個檔案 · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>請填寫所有必填欄位後儲存</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>請設定有效的速度範圍（最小值 ≤ 最大值）</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>新增關鍵字</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>開啟並編輯譜面 manifest.epk 的中繼資料</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>定數</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>譜面參照的檔案中，有 {0} 個不在資料夾內</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>新增 EPK…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>從素材資料夾建立新譜面</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>開啟 EPK 檔案…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>開啟資料夾</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>儲存</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>譜面資訊</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>簡介與搜尋</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>隱藏難度</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>基本資訊</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>地圖</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>應用程式記錄檔</value>

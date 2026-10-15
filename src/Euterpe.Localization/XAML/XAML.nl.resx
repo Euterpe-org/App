@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>Master</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>Bewerk de manifest-metadata van een chart lokaal</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>Offline-tools</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>Analyseer en dien charts in op de Euterpe-site (opent in je browser)</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>Openen</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>Terug</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>Charter toevoegen</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>Artiest</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>Videodekking</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>Max. BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>Min. BPM</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>Beschrijving</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>Bestanden</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>Bericht</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>Modus</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>Niveauweergave overschrijven</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>Titel van het nummer</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>Titel in Latijns schrift</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>Streamveilig</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>Scène</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>Scène (paaseitje)</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>Zoekwoorden</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>Variabel tempo</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>Vernieuwen</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>Bestanden: {0} · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>Vul alle verplichte velden in om op te slaan</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>Stel een geldig tempobereik in (min ≤ max)</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>Zoekwoord toevoegen</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>De manifest.epk van een chart openen en de metadata ervan bewerken</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>Niveau</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>Bestanden waarnaar deze chart verwijst maar die ontbreken in de map: {0}</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>Nieuwe EPK…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>Een nieuwe chart bouwen vanuit een map met assets</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>EPK-bestand openen…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>Map openen</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>Opslaan</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>Chartinfo</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>Beschrijving &amp; vindbaarheid</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>Hidden-moeilijkheidsgraad</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>Basisinfo</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>Maps</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>App-logs</value>

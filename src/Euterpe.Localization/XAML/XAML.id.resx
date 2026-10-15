@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>Master</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>Edit metadata manifest chart secara lokal</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>Alat offline</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>Analisis dan kirim chart di situs Euterpe (dibuka di browser)</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>Buka</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>Kembali</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>Tambah pembuat chart</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>Artis</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>Opasitas video</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>BPM maks</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>BPM min</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>Deskripsi</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>File</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>Pesan</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>Mode</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>Level yang ditampilkan</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>Judul lagu</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>Judul (romanisasi)</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>Aman untuk streamer</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>Latar</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>Latar easter egg</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>Kata kunci pencarian</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>Tempo bervariasi</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>Segarkan</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>{0} file · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>Isi semua kolom wajib untuk menyimpan</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>Tetapkan rentang tempo yang valid (min ≤ maks)</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>Tambah kata kunci</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>Buka dan edit metadata manifest.epk sebuah chart</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>Level</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>{0} file yang dipakai chart ini tidak ada di foldernya</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>EPK baru…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>Buat chart baru dari folder berisi aset</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>Buka file EPK…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>Buka folder</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>Simpan</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>Info chart</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>Deskripsi &amp; pencarian</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>Kesulitan Hidden</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>Info dasar</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>Map</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>Log aplikasi</value>

@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>Maestro</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>Edita los metadatos de un chart en tu equipo</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>Herramientas locales</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>Analiza y envía charts en el sitio de Euterpe (se abre en tu navegador)</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>Abrir</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>Atrás</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>Añadir un charter</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>Artista</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>Opacidad del video</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>BPM máx.</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>BPM mín.</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>Descripción</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>Archivos</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>Mensaje</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>Modo</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>Nivel mostrado</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>Título de la canción</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>Título romanizado</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>Apto para streaming</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>Escena</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>Escena (easter egg)</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>Palabras clave</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>Tempo variable</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>Recargar</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>Archivos: {0} · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>Completa los campos obligatorios para guardar</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>Define un rango de tempo válido (mín. ≤ máx.)</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>Añadir una palabra clave</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>Abre y edita los metadatos del manifest.epk de un chart</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>Nivel</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>Archivos usados por el chart que faltan en su carpeta: {0}</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>Nuevo EPK…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>Crea un chart nuevo a partir de una carpeta de recursos</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>Abrir archivo EPK…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>Abrir carpeta</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>Guardar</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>Información del chart</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>Descripción y búsqueda</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>Dificultad oculta</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>Información básica</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>Mapas</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>Registros de la app</value>

@@ -15,171 +15,84 @@
         <vm:CharterToolkitPanelViewModel />
     </Design.DataContext>
 
-    <Panel>
-        <!--  Tool launcher (shown when no tool is active)  -->
-        <StackPanel
-            Classes="ContentListRoot"
-            IsVisible="{Binding ActiveTool, Converter={x:Static ObjectConverters.IsNull}}">
-            <e:LabeledSection
-                Description="{Localize CharterToolkit_Offline_Description}"
-                Title="{Localize CharterToolkit_Offline_Title}">
-                <Grid
-                    ColumnDefinitions="*,16,*"
-                    MaxWidth="820">
-                    <!--  New: create a manifest in a folder of assets  -->
-                    <Button
-                        Classes="Transparent Card"
-                        Command="{Binding NewEpkEditorCommand}"
-                        Grid.Column="0">
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover Border.Hover">
-                                <Setter Property="Background" Value="#047857" />
-                                <Setter Property="RenderTransform" Value="scale(1.01)" />
-                            </Style>
-                        </Button.Styles>
-                        <Border
-                            Classes="Hover">
-                            <StackPanel>
-                                <TextBlock
-                                    Classes="CardTitle"
-                                    Text="{Localize EpkEditor_NewFile}">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                                            <GradientStop Offset="0" Color="#34D399" />
-                                            <GradientStop Offset="1" Color="#059669" />
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
-                                <TextBlock
-                                    Classes="CardDesc"
-                                    Text="{Localize EpkEditor_New_Description}" />
-                            </StackPanel>
-                        </Border>
-                    </Button>
+    <StackPanel
+        Classes="ContentListRoot">
+        <!--  Online tools open the Euterpe website in the browser  -->
+        <e:LabeledSection
+            Description="{Localize CharterToolkit_Online_Description}"
+            Title="{Localize CharterToolkit_Online_Title}">
+            <Grid
+                ColumnDefinitions="*,16,*"
+                MaxWidth="820">
+                <!--  Chart Analyzer: predict ratings, analyze Notes  -->
+                <Button
+                    Classes="Transparent Card"
+                    Command="{Binding OpenUrlCommand}"
+                    CommandParameter="https://euterpe-org.com/chart-analyzer"
+                    Grid.Column="0"
+                    ToolTip.Tip="https://euterpe-org.com/chart-analyzer">
+                    <Button.Styles>
+                        <Style
+                            Selector="Button:pointerover Border.Hover">
+                            <Setter Property="Background" Value="#9A3412" />
+                            <Setter Property="RenderTransform" Value="scale(1.01)" />
+                        </Style>
+                    </Button.Styles>
+                    <Border
+                        Classes="Hover">
+                        <StackPanel>
+                            <TextBlock
+                                Classes="CardTitle"
+                                Text="{Localize ChartAnalyzer_Title}">
+                                <TextBlock.Foreground>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Offset="0" Color="#FB923C" />
+                                        <GradientStop Offset="1" Color="#EA580C" />
+                                    </LinearGradientBrush>
+                                </TextBlock.Foreground>
+                            </TextBlock>
+                            <TextBlock
+                                Classes="CardDesc"
+                                Text="{Localize ChartAnalyzer_Description}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
 
-                    <!--  Open: edit an existing chart's manifest.epk  -->
-                    <Button
-                        Classes="Transparent Card"
-                        Command="{Binding OpenEpkEditorCommand}"
-                        Grid.Column="2">
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover Border.Hover">
-                                <Setter Property="Background" Value="#4B49AC" />
-                                <Setter Property="RenderTransform" Value="scale(1.01)" />
-                            </Style>
-                        </Button.Styles>
-                        <Border
-                            Classes="Hover">
-                            <StackPanel>
-                                <TextBlock
-                                    Classes="CardTitle"
-                                    Text="{Localize EpkEditor_OpenFile}">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                                            <GradientStop Offset="0" Color="#818CF8" />
-                                            <GradientStop Offset="1" Color="#6366F1" />
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
-                                <TextBlock
-                                    Classes="CardDesc"
-                                    Text="{Localize EpkEditor_Launcher_Description}" />
-                            </StackPanel>
-                        </Border>
-                    </Button>
-                </Grid>
-            </e:LabeledSection>
-
-            <!--  Online tools open the Euterpe website in the browser  -->
-            <e:LabeledSection
-                Description="{Localize CharterToolkit_Online_Description}"
-                Title="{Localize CharterToolkit_Online_Title}">
-                <Grid
-                    ColumnDefinitions="*,16,*"
-                    MaxWidth="820">
-                    <!--  Chart Analyzer: predict ratings, analyze Notes  -->
-                    <Button
-                        Classes="Transparent Card"
-                        Command="{Binding OpenUrlCommand}"
-                        CommandParameter="https://euterpe-org.com/chart-analyzer"
-                        Grid.Column="0"
-                        ToolTip.Tip="https://euterpe-org.com/chart-analyzer">
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover Border.Hover">
-                                <Setter Property="Background" Value="#9A3412" />
-                                <Setter Property="RenderTransform" Value="scale(1.01)" />
-                            </Style>
-                        </Button.Styles>
-                        <Border
-                            Classes="Hover">
-                            <StackPanel>
-                                <TextBlock
-                                    Classes="CardTitle"
-                                    Text="{Localize ChartAnalyzer_Title}">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                                            <GradientStop Offset="0" Color="#FB923C" />
-                                            <GradientStop Offset="1" Color="#EA580C" />
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
-                                <TextBlock
-                                    Classes="CardDesc"
-                                    Text="{Localize ChartAnalyzer_Description}" />
-                            </StackPanel>
-                        </Border>
-                    </Button>
-
-                    <!--  Submit Chart: upload and publish on the platform  -->
-                    <Button
-                        Classes="Transparent Card"
-                        Command="{Binding OpenUrlCommand}"
-                        CommandParameter="https://euterpe-org.com/workspace/charts/new"
-                        Grid.Column="2"
-                        ToolTip.Tip="https://euterpe-org.com/workspace/charts/new">
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover Border.Hover">
-                                <Setter Property="Background" Value="#9F1239" />
-                                <Setter Property="RenderTransform" Value="scale(1.01)" />
-                            </Style>
-                        </Button.Styles>
-                        <Border
-                            Classes="Hover">
-                            <StackPanel>
-                                <TextBlock
-                                    Classes="CardTitle"
-                                    Text="{Localize ChartSubmit_Title}">
-                                    <TextBlock.Foreground>
-                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                                            <GradientStop Offset="0" Color="#FB7185" />
-                                            <GradientStop Offset="1" Color="#E11D48" />
-                                        </LinearGradientBrush>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
-                                <TextBlock
-                                    Classes="CardDesc"
-                                    Text="{Localize ChartSubmit_Description}" />
-                            </StackPanel>
-                        </Border>
-                    </Button>
-                </Grid>
-            </e:LabeledSection>
-        </StackPanel>
-
-        <!--  Active tool fills the panel  -->
-        <ContentControl
-            Content="{Binding ActiveTool}">
-            <ContentControl.DataTemplates>
-                <DataTemplate
-                    DataType="{x:Type vm:EpkEditorPanelViewModel}">
-                    <vm:EpkEditorPanel />
-                </DataTemplate>
-            </ContentControl.DataTemplates>
-        </ContentControl>
-    </Panel>
+                <!--  Submit Chart: upload and publish on the platform  -->
+                <Button
+                    Classes="Transparent Card"
+                    Command="{Binding OpenUrlCommand}"
+                    CommandParameter="https://euterpe-org.com/workspace/charts/new"
+                    Grid.Column="2"
+                    ToolTip.Tip="https://euterpe-org.com/workspace/charts/new">
+                    <Button.Styles>
+                        <Style
+                            Selector="Button:pointerover Border.Hover">
+                            <Setter Property="Background" Value="#9F1239" />
+                            <Setter Property="RenderTransform" Value="scale(1.01)" />
+                        </Style>
+                    </Button.Styles>
+                    <Border
+                        Classes="Hover">
+                        <StackPanel>
+                            <TextBlock
+                                Classes="CardTitle"
+                                Text="{Localize ChartSubmit_Title}">
+                                <TextBlock.Foreground>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Offset="0" Color="#FB7185" />
+                                        <GradientStop Offset="1" Color="#E11D48" />
+                                    </LinearGradientBrush>
+                                </TextBlock.Foreground>
+                            </TextBlock>
+                            <TextBlock
+                                Classes="CardDesc"
+                                Text="{Localize ChartSubmit_Description}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+        </e:LabeledSection>
+    </StackPanel>
 
 </UserControl>

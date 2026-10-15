@@ -66,9 +66,6 @@ public sealed class ViewSmokeTest : HeadlessTest
     public Task Show_CharterToolkitPanel_LoadsIntoVisualTree() => Smoke(() => new CharterToolkitPanel());
 
     [Test]
-    public Task Show_EpkEditorPanel_LoadsIntoVisualTree() => Smoke(() => new EpkEditorPanel());
-
-    [Test]
     public Task Show_ChartManagePanel_LoadsIntoVisualTree() => Smoke(() => new ChartManagePanel());
 
     [Test]

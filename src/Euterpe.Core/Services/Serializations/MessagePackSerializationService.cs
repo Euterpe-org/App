@@ -22,9 +22,6 @@ internal sealed class MessagePackSerializationService : IMessagePackSerializatio
         }
     }
 
-    public byte[] SerializeManifest(Manifest value) =>
-        Serializer.Serialize(value);
-
     public byte[] SerializeGameSharePackage(GameSharePackage value) =>
         Serializer.Serialize(value);
 

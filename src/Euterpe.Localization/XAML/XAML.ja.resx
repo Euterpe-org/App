@@ -85,12 +85,6 @@
   <data name="ChartDifficulty_Master" xml:space="preserve">
     <value>達人</value>
   </data>
-  <data name="CharterToolkit_Offline_Description" xml:space="preserve">
-    <value>譜面の manifest メタデータをローカルで編集</value>
-  </data>
-  <data name="CharterToolkit_Offline_Title" xml:space="preserve">
-    <value>オフラインツール</value>
-  </data>
   <data name="CharterToolkit_Online_Description" xml:space="preserve">
     <value>Euterpe サイトで譜面を分析・投稿（ブラウザで開く）</value>
   </data>
@@ -210,117 +204,6 @@
   </data>
   <data name="DropDownButton_Open" xml:space="preserve">
     <value>開く</value>
-  </data>
-  <data name="EpkEditor_Back" xml:space="preserve">
-    <value>戻る</value>
-  </data>
-  <data name="EpkEditor_Charters_Watermark" xml:space="preserve">
-    <value>譜面作者を追加</value>
-  </data>
-  <data name="EpkEditor_Field_Author" xml:space="preserve">
-    <value>アーティスト</value>
-  </data>
-  <data name="EpkEditor_Field_BackgroundVideoOpacity" xml:space="preserve">
-    <value>動画の不透明度</value>
-  </data>
-  <data name="EpkEditor_Field_Bpm" xml:space="preserve">
-    <value>BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMax" xml:space="preserve">
-    <value>最大 BPM</value>
-  </data>
-  <data name="EpkEditor_Field_BpmMin" xml:space="preserve">
-    <value>最小 BPM</value>
-  </data>
-  <data name="EpkEditor_Field_Description" xml:space="preserve">
-    <value>説明</value>
-  </data>
-  <data name="EpkEditor_Field_Files" xml:space="preserve">
-    <value>ファイル</value>
-  </data>
-  <data name="EpkEditor_Field_HideMessage" xml:space="preserve">
-    <value>メッセージ</value>
-  </data>
-  <data name="EpkEditor_Field_HideMode" xml:space="preserve">
-    <value>モード</value>
-  </data>
-  <data name="EpkEditor_Field_HideRatingOverride" xml:space="preserve">
-    <value>レベル表示の上書き</value>
-  </data>
-  <data name="EpkEditor_Field_Name" xml:space="preserve">
-    <value>曲名</value>
-  </data>
-  <data name="EpkEditor_Field_NameRomanized" xml:space="preserve">
-    <value>曲名（ローマ字）</value>
-  </data>
-  <data name="EpkEditor_Field_SafeForStreamer" xml:space="preserve">
-    <value>配信OK</value>
-  </data>
-  <data name="EpkEditor_Field_Scene" xml:space="preserve">
-    <value>シーン</value>
-  </data>
-  <data name="EpkEditor_Field_SceneEgg" xml:space="preserve">
-    <value>シーン（イースターエッグ）</value>
-  </data>
-  <data name="EpkEditor_Field_SearchKeywords" xml:space="preserve">
-    <value>検索キーワード</value>
-  </data>
-  <data name="EpkEditor_Field_TempoVariable" xml:space="preserve">
-    <value>変速</value>
-  </data>
-  <data name="EpkEditor_Files_Refresh" xml:space="preserve">
-    <value>再読み込み</value>
-  </data>
-  <data name="EpkEditor_Files_Summary" xml:space="preserve">
-    <value>{0} 個のファイル · {1}</value>
-  </data>
-  <data name="EpkEditor_Hint_Required" xml:space="preserve">
-    <value>すべての必須項目を入力すると保存できます</value>
-  </data>
-  <data name="EpkEditor_Hint_TempoRange" xml:space="preserve">
-    <value>有効なテンポ範囲を設定してください（最小 ≤ 最大）</value>
-  </data>
-  <data name="EpkEditor_Keywords_Watermark" xml:space="preserve">
-    <value>キーワードを追加</value>
-  </data>
-  <data name="EpkEditor_Launcher_Description" xml:space="preserve">
-    <value>譜面の manifest.epk のメタデータを開いて編集</value>
-  </data>
-  <data name="EpkEditor_Map_Rating" xml:space="preserve">
-    <value>レベル</value>
-  </data>
-  <data name="EpkEditor_MissingFiles" xml:space="preserve">
-    <value>この譜面が参照している {0} 個のファイルがフォルダー内に見つかりません</value>
-  </data>
-  <data name="EpkEditor_NewFile" xml:space="preserve">
-    <value>新規 EPK…</value>
-  </data>
-  <data name="EpkEditor_New_Description" xml:space="preserve">
-    <value>素材を入れたフォルダーから新しい譜面を作成</value>
-  </data>
-  <data name="EpkEditor_OpenFile" xml:space="preserve">
-    <value>EPK ファイルを開く…</value>
-  </data>
-  <data name="EpkEditor_OpenFolder" xml:space="preserve">
-    <value>フォルダーを開く</value>
-  </data>
-  <data name="EpkEditor_Save" xml:space="preserve">
-    <value>保存</value>
-  </data>
-  <data name="EpkEditor_Section_ChartInfo" xml:space="preserve">
-    <value>譜面情報</value>
-  </data>
-  <data name="EpkEditor_Section_Discovery" xml:space="preserve">
-    <value>説明と検索</value>
-  </data>
-  <data name="EpkEditor_Section_HiddenMode" xml:space="preserve">
-    <value>裏譜面</value>
-  </data>
-  <data name="EpkEditor_Section_Identity" xml:space="preserve">
-    <value>基本情報</value>
-  </data>
-  <data name="EpkEditor_Section_Maps" xml:space="preserve">
-    <value>マップ</value>
   </data>
   <data name="File_AppLogs" xml:space="preserve">
     <value>アプリログ</value>

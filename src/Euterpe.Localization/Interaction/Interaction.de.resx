@@ -13,9 +13,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="FileDialog_Title_ChooseEpkFile" xml:space="preserve">
-    <value>EPK-Datei auswählen</value>
-  </data>
   <data name="FileDialog_Title_ChooseSteamExec" xml:space="preserve">
     <value>Steam-Programmdatei auswählen</value>
   </data>
@@ -24,9 +21,6 @@
   </data>
   <data name="FolderDialog_Title_ChooseCacheFolder" xml:space="preserve">
     <value>Cache-Ordner auswählen</value>
-  </data>
-  <data name="FolderDialog_Title_ChooseChartFolder" xml:space="preserve">
-    <value>Chart-Ordner auswählen</value>
   </data>
   <data name="FolderDialog_Title_ChooseMuseDashFolder" xml:space="preserve">
     <value>Muse-Dash-Ordner auswählen</value>
@@ -57,9 +51,6 @@
   </data>
   <data name="MessageBox_Content_DotNetSDK_Install_Success" xml:space="preserve">
     <value>.NET 10 SDK wurde installiert</value>
-  </data>
-  <data name="MessageBox_Content_Epk_Discard_Confirm" xml:space="preserve">
-    <value>Nicht gespeicherte Änderungen verwerfen?</value>
   </data>
   <data name="MessageBox_Content_InvalidPath" xml:space="preserve">
     <value>Der gewählte Pfad ist ungültig. Wähle einen anderen Pfad.</value>
@@ -194,18 +185,6 @@
   </data>
   <data name="Notification_Content_Chart_Update_UpToDate" xml:space="preserve">
     <value>Chart {0} ist bereits aktuell</value>
-  </data>
-  <data name="Notification_Content_Epk_Edit_OnlineReadonly" xml:space="preserve">
-    <value>Online-Charts können nicht bearbeitet werden</value>
-  </data>
-  <data name="Notification_Content_Epk_Open_Invalid" xml:space="preserve">
-    <value>Keine gültige EPK-Datei</value>
-  </data>
-  <data name="Notification_Content_Epk_Save_Failed" xml:space="preserve">
-    <value>{0} konnte nicht gespeichert werden</value>
-  </data>
-  <data name="Notification_Content_Epk_Save_Success" xml:space="preserve">
-    <value>{0} gespeichert</value>
   </data>
   <data name="Notification_Content_Lib_Import_Failed" xml:space="preserve">
     <value>Bibliothek {0} konnte nicht importiert werden</value>

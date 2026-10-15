@@ -13,9 +13,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="FileDialog_Title_ChooseEpkFile" xml:space="preserve">
-    <value>Escolher arquivo EPK</value>
-  </data>
   <data name="FileDialog_Title_ChooseSteamExec" xml:space="preserve">
     <value>Escolher executável do Steam</value>
   </data>
@@ -24,9 +21,6 @@
   </data>
   <data name="FolderDialog_Title_ChooseCacheFolder" xml:space="preserve">
     <value>Escolher pasta de cache</value>
-  </data>
-  <data name="FolderDialog_Title_ChooseChartFolder" xml:space="preserve">
-    <value>Escolher pasta do chart</value>
   </data>
   <data name="FolderDialog_Title_ChooseMuseDashFolder" xml:space="preserve">
     <value>Escolher pasta do Muse Dash</value>
@@ -57,9 +51,6 @@
   </data>
   <data name="MessageBox_Content_DotNetSDK_Install_Success" xml:space="preserve">
     <value>.NET 10 SDK instalado com sucesso</value>
-  </data>
-  <data name="MessageBox_Content_Epk_Discard_Confirm" xml:space="preserve">
-    <value>Descartar alterações não salvas?</value>
   </data>
   <data name="MessageBox_Content_InvalidPath" xml:space="preserve">
     <value>O caminho escolhido é inválido. Escolha outro caminho.</value>
@@ -194,18 +185,6 @@
   </data>
   <data name="Notification_Content_Chart_Update_UpToDate" xml:space="preserve">
     <value>Chart {0} já está atualizado</value>
-  </data>
-  <data name="Notification_Content_Epk_Edit_OnlineReadonly" xml:space="preserve">
-    <value>Charts online não podem ser editados</value>
-  </data>
-  <data name="Notification_Content_Epk_Open_Invalid" xml:space="preserve">
-    <value>Arquivo EPK inválido</value>
-  </data>
-  <data name="Notification_Content_Epk_Save_Failed" xml:space="preserve">
-    <value>Falha ao salvar {0}</value>
-  </data>
-  <data name="Notification_Content_Epk_Save_Success" xml:space="preserve">
-    <value>{0} salvo</value>
   </data>
   <data name="Notification_Content_Lib_Import_Failed" xml:space="preserve">
     <value>Falha ao importar a biblioteca {0}</value>
