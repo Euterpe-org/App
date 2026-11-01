@@ -89,10 +89,7 @@ public static class CoreServiceExtensions
         {
             builder.RegisterType<AuthState>().SingleInstance();
             builder.RegisterType<PlaybackState>().SingleInstance();
-            builder.RegisterType<Config>().PropertiesAutowired().SingleInstance();
-
-            builder.RegisterType<MuseDashConfig>().AsSelf().SingleInstance();
-            builder.RegisterType<MuseDash2Config>().AsSelf().SingleInstance();
+            builder.RegisterType<Config>().SingleInstance();
 
             builder.Register<AudioEngine>(_ =>
             {
@@ -117,17 +114,10 @@ public static class CoreServiceExtensions
             builder.RegisterType<VdfSerializationService>().As<IVdfSerializationService>().SingleInstance();
         }
 
-        public void RegisterPerGameCoreServices(GameId activeGame)
+        public void RegisterPerGameCoreServices(GameId game)
         {
-            switch (activeGame)
-            {
-                case GameId.MuseDash2:
-                    builder.Register<GameConfig>(static ctx => ctx.Resolve<MuseDash2Config>()).InstancePerLifetimeScope();
-                    break;
-                case GameId.MuseDash:
-                    builder.Register<GameConfig>(static ctx => ctx.Resolve<MuseDashConfig>()).InstancePerLifetimeScope();
-                    break;
-            }
+            builder.Register(ctx => ctx.Resolve<Config>().GetGame(game)).InstancePerLifetimeScope();
+            builder.Register(ctx => ctx.Resolve<GameConfig>().Info).InstancePerLifetimeScope();
 
             builder.RegisterType<SetupState>().AsSelf().InstancePerLifetimeScope();
 

@@ -17,8 +17,6 @@ public sealed class SettingPageTest : HeadlessTest
     {
         var config = new Config
         {
-            MuseDash = new MuseDashConfig(),
-            MuseDash2 = new MuseDash2Config(),
             UpdateChannel = UpdateChannel.Beta
         };
         var viewModel = new SettingPageViewModel

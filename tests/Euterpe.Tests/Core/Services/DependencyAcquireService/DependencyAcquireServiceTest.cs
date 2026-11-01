@@ -14,7 +14,7 @@ public sealed partial class DependencyAcquireServiceTest
     private const string TestDotNetRuntimeVersion = "6.0";
 
     private readonly MockLogger<DependencyAcquireService> _logger = Mock.Logger<DependencyAcquireService>();
-    private MuseDashConfig _game = null!;
+    private GameConfig _game = null!;
     private string _tempDir = null!;
 
     [Before(Test)]
@@ -22,7 +22,7 @@ public sealed partial class DependencyAcquireServiceTest
     {
         _tempDir = Path.Combine(Path.GetTempPath(), $"DependencyAcquireServiceTest_{Guid.NewGuid():N}");
         Directory.CreateDirectory(_tempDir);
-        _game = new MuseDashConfig { Folder = _tempDir };
+        _game = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
     }
 
     [After(Test)]

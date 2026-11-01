@@ -61,7 +61,7 @@ public sealed class MelonLoaderLogPanelViewModelTest
     private static MelonLoaderLogPanelViewModel NewViewModel(IFileSystemService fileSystem) => new()
     {
         FileSystemService = fileSystem,
-        GameConfig = new MuseDashConfig { Folder = "C:\\Games\\Muse Dash" },
+        GameConfig = new GameConfig(GameInfo.MuseDash) { Folder = "C:\\Games\\Muse Dash" },
         Launcher = IPlatformLauncher.Mock(),
         Logger = Mock.Logger<MelonLoaderLogPanelViewModel>()
     };

@@ -110,24 +110,24 @@ public sealed partial class ModDevelopPanelViewModel : ViewModelBase
             return;
         }
 
-        Logger.LogInformation("Setting {VariableName} environment variable", GameConfig.PathEnvironmentVariableName);
+        Logger.LogInformation("Setting {VariableName} environment variable", GameInfo.PathEnvironmentVariableName);
 
         var success = PathEnvironment.Set();
         if (success)
         {
-            Logger.LogInformation("{VariableName} environment variable set successfully", GameConfig.PathEnvironmentVariableName);
+            Logger.LogInformation("{VariableName} environment variable set successfully", GameInfo.PathEnvironmentVariableName);
             EnvVariableSet = true;
         }
         else
         {
-            Logger.LogError("Failed to set {VariableName} environment variable", GameConfig.PathEnvironmentVariableName);
+            Logger.LogError("Failed to set {VariableName} environment variable", GameInfo.PathEnvironmentVariableName);
             await MessageBoxService.ErrorAsync(MessageBox_Content_SetMdDirectoryEnvironment_Failed).ConfigureAwait(false);
         }
     }
 
     #region Injections
 
-    public required GameConfig GameConfig { get; init; }
+    public required GameInfo GameInfo { get; init; }
     public required IDotNetSdkInstaller SdkInstaller { get; init; }
     public required IGameModTemplateInstaller ModTemplateInstaller { get; init; }
     public required IGamePathEnvironment PathEnvironment { get; init; }

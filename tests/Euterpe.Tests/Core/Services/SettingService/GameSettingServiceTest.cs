@@ -13,7 +13,7 @@ public sealed class GameSettingServiceTest
         paths.CheckIsValidGameFolder(Any<string?>()).Returns(expected);
         var service = new GameSettingService
         {
-            GameConfig = new MuseDashConfig { Folder = "/some/folder" },
+            GameConfig = new GameConfig(GameInfo.MuseDash) { Folder = "/some/folder" },
             GamePaths = paths
         };
 
@@ -26,7 +26,7 @@ public sealed class GameSettingServiceTest
         var root = Path.Combine(Path.GetTempPath(), $"euterpe-test-{Guid.NewGuid():N}");
         try
         {
-            var gameConfig = new MuseDashConfig { Folder = root };
+            var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = root };
             var service = new GameSettingService
             {
                 GameConfig = gameConfig,
@@ -58,7 +58,7 @@ public sealed class GameSettingServiceTest
         var root = Path.Combine(Path.GetTempPath(), $"euterpe-test-{Guid.NewGuid():N}");
         try
         {
-            var gameConfig = new MuseDashConfig { Folder = root };
+            var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = root };
             var service = new GameSettingService
             {
                 GameConfig = gameConfig,

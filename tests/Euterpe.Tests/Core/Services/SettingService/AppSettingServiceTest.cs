@@ -89,7 +89,7 @@ public sealed class AppSettingServiceTest
     }
 
     private static Config NewConfig() =>
-        new() { MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() };
+        new();
 
     private static AppSettingService NewService(
         Config config,

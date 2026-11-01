@@ -13,7 +13,7 @@ public sealed partial class MainWindowViewModel : RootNavViewModelBase
     {
         await base.OnInitializeAsync().ConfigureAwait(true);
 
-        SelectedGame = Config.ActiveGameConfig;
+        SelectedGame = Config.GetGame(Config.ActiveGame);
         await AppSettingService.ValidateSteamAsync().ConfigureAwait(true);
 
         NavigationService.Ready.Set();
@@ -22,7 +22,7 @@ public sealed partial class MainWindowViewModel : RootNavViewModelBase
     }
 
     partial void OnSelectedGameChanged(GameConfig value) =>
-        GameSwitcher.SwitchAsync(value.Id).SafeFireAndForget(ex => Logger.LogError(ex, "Failed to switch game to {GameId}", value.Id));
+        GameSwitcher.SwitchAsync(value.Info.Id).SafeFireAndForget(ex => Logger.LogError(ex, "Failed to switch game to {GameId}", value.Info.Id));
 
     #region Injections
 

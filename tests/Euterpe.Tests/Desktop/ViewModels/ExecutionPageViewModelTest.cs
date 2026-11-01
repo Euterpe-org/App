@@ -11,7 +11,7 @@ public sealed class ExecutionPageViewModelTest
     [Test]
     public async Task OnEnterAsync_SelectedSetupOptions_PopulatesSteps()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         SelectOnlyFirst(gameConfig);
         var firstKinds = gameConfig.SetupOptions[0].Kinds;
         var vm = NewViewModel(gameConfig, [SuccessfulStep(firstKinds)]);
@@ -26,7 +26,7 @@ public sealed class ExecutionPageViewModelTest
     [Test]
     public async Task OnEnterAsync_AllStepsSucceed_MarksAllSucceededAndStageFinished()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         SelectOnlyFirst(gameConfig);
         var firstKinds = gameConfig.SetupOptions[0].Kinds;
         var vm = NewViewModel(gameConfig, [SuccessfulStep(firstKinds)]);
@@ -43,7 +43,7 @@ public sealed class ExecutionPageViewModelTest
     [Test]
     public async Task OnEnterAsync_StepThrows_StepMarkedFailedWithErrorMessage()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         SelectOnlyFirst(gameConfig);
         var firstKinds = gameConfig.SetupOptions[0].Kinds;
         var vm = NewViewModel(gameConfig, [FailingStep(firstKinds)]);
@@ -60,7 +60,7 @@ public sealed class ExecutionPageViewModelTest
     [Test]
     public async Task OnEnterAsync_PartialFailure_OnlyFailingStepMarkedFailed()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         foreach (var o in gameConfig.SetupOptions)
         {
             o.IsSelected = false;
@@ -83,7 +83,7 @@ public sealed class ExecutionPageViewModelTest
     [Test]
     public async Task RetryCommand_RunsSpecifiedStep_AndUpdatesStatus()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         SelectOnlyFirst(gameConfig);
         var firstKinds = gameConfig.SetupOptions[0].Kinds;
         var vm = NewViewModel(gameConfig, [SuccessfulStep(firstKinds)]);

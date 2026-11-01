@@ -9,7 +9,7 @@ internal sealed class GameShareService : IGameShareService
         var package = new GameSharePackage
         {
             SchemaVersion = Manifest.CurrentSchema,
-            GameId = GameConfig.Id,
+            GameId = GameInfo.Id,
             ChartIds = [.. chartIds]
         };
 
@@ -42,9 +42,9 @@ internal sealed class GameShareService : IGameShareService
         IProgress<BatchProgress>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        if (package.GameId != GameConfig.Id)
+        if (package.GameId != GameInfo.Id)
         {
-            throw new InvalidOperationException($"Cannot import a {package.GameId} share package into {GameConfig.Id}.");
+            throw new InvalidOperationException($"Cannot import a {package.GameId} share package into {GameInfo.Id}.");
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -58,7 +58,7 @@ internal sealed class GameShareService : IGameShareService
 
     #region Injections
 
-    public required GameConfig GameConfig { get; init; }
+    public required GameInfo GameInfo { get; init; }
     public required IChartManageService ChartManageService { get; init; }
     public required IMessagePackSerializationService MessagePackSerialization { get; init; }
 

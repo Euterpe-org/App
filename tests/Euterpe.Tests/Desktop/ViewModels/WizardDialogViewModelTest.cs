@@ -39,7 +39,7 @@ public sealed class WizardDialogViewModelTest
         state.Steps.Add(new SetupStepState { Kinds = SetupOptionKinds.MelonLoader, DisplayName = LocalizedString.FromText("stale") });
         state.Stage = SetupExecutionStage.Finished;
 
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         var gamePathPage = NewGamePathPage(gameConfig);
         var rolePage = NewRolePage(gameConfig);
         var executionPage = NewExecutionPage(gameConfig, state);
@@ -62,7 +62,7 @@ public sealed class WizardDialogViewModelTest
     public async Task NextCommand_NotLastPage_AdvancesIndex()
     {
         var state = new SetupState();
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         var vm = NewFullViewModel(gameConfig, state,
             NewGamePathPage(gameConfig), NewRolePage(gameConfig), NewExecutionPage(gameConfig, state));
         await vm.PrepareForFullSetupAsync();
@@ -78,7 +78,7 @@ public sealed class WizardDialogViewModelTest
     public async Task NextCommand_LastPage_MarksSetupCompletedAndCloses()
     {
         var state = new SetupState();
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         var vm = NewFullViewModel(gameConfig, state,
             NewGamePathPage(gameConfig), NewRolePage(gameConfig), NewExecutionPage(gameConfig, state));
         await vm.PrepareForFullSetupAsync();

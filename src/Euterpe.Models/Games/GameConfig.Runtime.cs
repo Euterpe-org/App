@@ -2,7 +2,7 @@ using Semver;
 
 namespace Euterpe.Models.Games;
 
-public abstract partial class GameConfig
+public sealed partial class GameConfig
 {
     [JsonIgnore]
     public string GameVersion { get; set; } = string.Empty;
@@ -24,7 +24,7 @@ public abstract partial class GameConfig
     public string UserLibsFolder => Path.Combine(Folder, "UserLibs");
 
     [JsonIgnore]
-    public string GameDataFolder => Path.Combine(Folder, GameDataFolderName);
+    public string GameDataFolder => Path.Combine(Folder, Info.GameDataFolderName);
 
     [JsonIgnore]
     public string GlobalGameManagersPath => Path.Combine(GameDataFolder, "globalgamemanagers");

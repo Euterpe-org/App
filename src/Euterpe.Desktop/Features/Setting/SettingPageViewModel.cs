@@ -32,7 +32,7 @@ public sealed partial class SettingPageViewModel : ViewModelBase
 
     [RelayCommand]
     private async Task ChangeGameFolderAsync(GameConfig game) =>
-        game.Folder = await GameLocalServiceFor(game.Id).GetGameFolderAsync().ConfigureAwait(false);
+        game.Folder = await GameLocalServiceFor(game.Info.Id).GetGameFolderAsync().ConfigureAwait(false);
 
     [RelayCommand]
     private async Task ChangeCacheFolderAsync() =>

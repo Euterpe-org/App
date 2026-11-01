@@ -33,7 +33,7 @@ public sealed class LinuxGamePathDiscoveryTest
 
     private LinuxGamePathDiscovery CreateService(IGamePathService gamePathService) => new()
     {
-        GameConfig = new MuseDashConfig(),
+        GameInfo = GameInfo.MuseDash,
         GamePathService = gamePathService,
         Logger = _logger
     };
@@ -110,8 +110,7 @@ public sealed class LinuxGamePathDiscoveryTest
     [Test]
     public async Task CheckIsValidGameFolder_BothFilesPresent_ReturnsTrue()
     {
-        var config = new MuseDashConfig();
-        await File.WriteAllBytesAsync(Path.Combine(_tempDir, config.ExecutableName), []);
+        await File.WriteAllBytesAsync(Path.Combine(_tempDir, GameInfo.MuseDash.ExecutableName), []);
         await File.WriteAllBytesAsync(Path.Combine(_tempDir, "GameAssembly.dll"), []);
 
         var service = CreateService(IGamePathService.Mock());

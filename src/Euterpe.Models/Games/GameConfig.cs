@@ -2,7 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Euterpe.Models.Games;
 
-public abstract partial class GameConfig : ObservableObject
+public sealed partial class GameConfig : ObservableObject
 {
     [AllowNull]
     [ObservableProperty]

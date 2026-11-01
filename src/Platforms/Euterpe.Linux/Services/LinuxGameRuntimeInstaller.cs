@@ -74,7 +74,7 @@ internal sealed class LinuxGameRuntimeInstaller : IGameRuntimeInstaller
 
     private bool CheckProtonPrefixRuntimeInstalled(string runtimeVersion)
     {
-        var relativePath = $"steamapps/compatdata/{GameConfig.SteamAppId}/pfx/drive_c/Program Files/dotnet/shared/Microsoft.WindowsDesktop.App";
+        var relativePath = $"steamapps/compatdata/{GameConfig.Info.SteamAppId}/pfx/drive_c/Program Files/dotnet/shared/Microsoft.WindowsDesktop.App";
         var runtimeRoot = Path.Combine(Config.SteamFolder, relativePath);
 
         if (!Directory.Exists(runtimeRoot))
@@ -126,7 +126,7 @@ internal sealed class LinuxGameRuntimeInstaller : IGameRuntimeInstaller
         try
         {
             var result = await Cli.Wrap("protontricks")
-                .WithArguments(["-c", DllOverrideCommand, GameConfig.SteamAppId])
+                .WithArguments(["-c", DllOverrideCommand, GameConfig.Info.SteamAppId])
                 .WithValidation(CommandResultValidation.None)
                 .ExecuteBufferedAsync()
                 .ConfigureAwait(false);

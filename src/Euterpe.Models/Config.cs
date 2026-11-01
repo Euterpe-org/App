@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Euterpe.Models;
@@ -21,20 +20,16 @@ public sealed partial class Config : ObservableObject
     [ObservableProperty]
     public partial GameId ActiveGame { get; set; } = GameId.MuseDash;
 
-    public MuseDashConfig MuseDash { get; set; } = new();
+    [JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)]
+    public GameConfig MuseDash { get; } = new(GameInfo.MuseDash);
 
-    public MuseDash2Config MuseDash2 { get; set; } = new();
+    [JsonObjectCreationHandling(JsonObjectCreationHandling.Populate)]
+    public GameConfig MuseDash2 { get; } = new(GameInfo.MuseDash2);
 
     [JsonIgnore]
     public IReadOnlyList<GameConfig> Games => field ??= [MuseDash, MuseDash2];
 
-    [JsonIgnore]
-    public GameConfig ActiveGameConfig => ActiveGame switch
-    {
-        GameId.MuseDash => MuseDash,
-        GameId.MuseDash2 => MuseDash2,
-        _ => throw new UnreachableException()
-    };
+    public GameConfig GetGame(GameId id) => Games.Single(game => game.Info.Id == id);
 
     // Appearance Settings
     public string LanguageCode { get; set; } = string.Empty;

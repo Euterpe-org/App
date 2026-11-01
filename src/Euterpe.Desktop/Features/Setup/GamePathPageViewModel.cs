@@ -41,7 +41,7 @@ public sealed partial class GamePathPageViewModel : SetupPageViewModelBase
         }
 
         SelectedFolder = folder;
-        Logger.LogInformation("User selected {GameName} folder: {Folder}", GameConfig.DisplayName, folder);
+        Logger.LogInformation("User selected {GameName} folder: {Folder}", GameConfig.Info.DisplayName, folder);
     }
 
     partial void OnSelectedFolderChanged(string? value)

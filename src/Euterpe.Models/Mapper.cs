@@ -23,16 +23,11 @@ public static partial class Mapper
 
     public static partial void UpdateFromMod([MappingTarget] this ModDto modDto, Mod mod);
 
-    [MapDerivedType<MuseDashConfig, MuseDashConfig>]
-    [MapDerivedType<MuseDash2Config, MuseDash2Config>]
+    [MapperIgnoreSource(nameof(GameConfig.Info))]
     private static partial void UpdateGameConfig([MappingTarget] this GameConfig current, GameConfig saved);
 
     [MapperIgnoreSource(nameof(Config.MuseDash))]
     [MapperIgnoreSource(nameof(Config.MuseDash2))]
-    [MapperIgnoreSource(nameof(Config.ActiveGameConfig))]
-    [MapperIgnoreTarget(nameof(Config.MuseDash))]
-    [MapperIgnoreTarget(nameof(Config.MuseDash2))]
-    [MapperIgnoreTarget(nameof(Config.ActiveGameConfig))]
     private static partial void CopyFromCore([MappingTarget] this Config currentConfig, Config savedConfig);
 
     public static void CopyFrom(this Config currentConfig, Config savedConfig)

@@ -10,7 +10,7 @@ public sealed class MelonLoaderPanelViewModelTest
     [Test]
     public async Task OnInitialize_MelonLoaderVersionNull_StatusIsNotInstalled()
     {
-        var vm = NewViewModel(new MuseDashConfig { MelonLoaderVersion = null });
+        var vm = NewViewModel(new GameConfig(GameInfo.MuseDash) { MelonLoaderVersion = null });
 
         await vm.InitializeAsync();
 
@@ -20,7 +20,7 @@ public sealed class MelonLoaderPanelViewModelTest
     [Test]
     public async Task OnInitialize_MelonLoaderVersionPresent_StatusIsInstalled()
     {
-        var vm = NewViewModel(new MuseDashConfig { MelonLoaderVersion = "0.6.6" });
+        var vm = NewViewModel(new GameConfig(GameInfo.MuseDash) { MelonLoaderVersion = "0.6.6" });
 
         await vm.InitializeAsync();
 

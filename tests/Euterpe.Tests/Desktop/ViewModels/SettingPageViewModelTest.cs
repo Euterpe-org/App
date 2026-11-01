@@ -11,7 +11,7 @@ public sealed class SettingPageViewModelTest
     {
         var gameLocal = IGameLocalService.Mock();
         gameLocal.GetGameFolderAsync().Returns("/games/musedash");
-        var gameConfig = new MuseDashConfig { Folder = "/old" };
+        var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = "/old" };
         GameId? requestedGame = null;
         var vm = NewViewModel(gameLocalServiceFor: game =>
         {
@@ -71,7 +71,7 @@ public sealed class SettingPageViewModelTest
     }
 
     private static Config NewConfig() =>
-        new() { MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() };
+        new();
 
     private static SettingPageViewModel NewViewModel(
         IAppLocalService? appLocal = null,

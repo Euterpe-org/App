@@ -24,9 +24,7 @@ public sealed class LinuxGamePathEnvironmentTest
 
     private LinuxGamePathEnvironment CreateService(IMessageBoxService? messageBox = null)
     {
-        var config = GameConfig.Mock();
-        config.PathEnvironmentVariableName.Returns(_envName);
-        config.Object.Folder = TestFolder;
+        var config = new GameConfig(GameInfo.MuseDash with { PathEnvironmentVariableName = _envName }) { Folder = TestFolder };
         return new LinuxGamePathEnvironment
         {
             GameConfig = config,

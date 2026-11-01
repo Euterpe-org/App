@@ -11,7 +11,7 @@ public sealed class HomePageViewModelTest
     public async Task LaunchGameCommand_ModdedMode_CallsLaunchModdedGame()
     {
         var launchService = IGameLaunchService.Mock();
-        var gameConfig = new MuseDashConfig { GameMode = GameMode.Modded };
+        var gameConfig = new GameConfig(GameInfo.MuseDash) { GameMode = GameMode.Modded };
         var vm = NewViewModel(gameConfig, launchService);
 
         await vm.LaunchGameCommand.ExecuteAsync(null);
@@ -24,7 +24,7 @@ public sealed class HomePageViewModelTest
     public async Task LaunchGameCommand_VanillaMode_CallsLaunchVanillaGame()
     {
         var launchService = IGameLaunchService.Mock();
-        var gameConfig = new MuseDashConfig { GameMode = GameMode.Vanilla };
+        var gameConfig = new GameConfig(GameInfo.MuseDash) { GameMode = GameMode.Vanilla };
         var vm = NewViewModel(gameConfig, launchService);
 
         await vm.LaunchGameCommand.ExecuteAsync(null);
@@ -38,7 +38,7 @@ public sealed class HomePageViewModelTest
     {
         var launchService = IGameLaunchService.Mock();
         launchService.LaunchModdedGameAsync().Throws<InvalidOperationException>();
-        var gameConfig = new MuseDashConfig { GameMode = GameMode.Modded };
+        var gameConfig = new GameConfig(GameInfo.MuseDash) { GameMode = GameMode.Modded };
         var vm = NewViewModel(gameConfig, launchService);
 
         var act = async () => await vm.LaunchGameCommand.ExecuteAsync(null);

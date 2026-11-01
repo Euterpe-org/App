@@ -18,11 +18,11 @@ public sealed partial class ModManageServiceTest
 
     private readonly MockLogger<ModManageService> _logger = Mock.Logger<ModManageService>();
 
-    private MuseDashConfig Game { get; } = CreateGame();
+    private GameConfig Game { get; } = CreateGame();
 
-    private static MuseDashConfig CreateGame(string? gameVersion = null, string? melonLoaderVersion = null)
+    private static GameConfig CreateGame(string? gameVersion = null, string? melonLoaderVersion = null)
     {
-        var game = new MuseDashConfig { Folder = TestGameFolder };
+        var game = new GameConfig(GameInfo.MuseDash) { Folder = TestGameFolder };
         if (gameVersion is not null)
         {
             game.GameVersion = gameVersion;

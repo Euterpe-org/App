@@ -9,6 +9,6 @@ public sealed partial class GameShareServiceTest
         {
             ChartManageService = chartManageService ?? IChartManageService.Mock(),
             MessagePackSerialization = new MessagePackSerializationService(),
-            GameConfig = new MuseDashConfig()
+            GameInfo = GameInfo.MuseDash
         };
 }

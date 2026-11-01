@@ -36,14 +36,13 @@ public sealed partial class JsonSerializationServiceTest
         SteamFolder = @"C:\Program Files (x86)\SteamLibrary",
         SteamExecPath = @"C:\Program Files (x86)\SteamLibrary\steam.exe",
         CacheFolder = "Cache",
-        MuseDash = new MuseDashConfig
+        MuseDash =
         {
             Folder = @"C:\Program Files (x86)\SteamLibrary\steamapps\common\Muse Dash",
             GameMode = GameMode.Vanilla,
             GameVersion = "1.0.0",
             MelonLoaderVersion = "0.6.5"
         },
-        MuseDash2 = new MuseDash2Config(),
         LanguageCode = "zh-Hans",
         Theme = "Dark",
         ShowConsole = true,

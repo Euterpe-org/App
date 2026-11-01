@@ -12,4 +12,6 @@ public sealed partial class SetupOption(SetupOptionKinds kinds, LocalizedString 
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
+
+    public void ApplyPreset(SetupOptionKinds preset) => IsSelected = IsRequired || preset.HasFlag(Kinds);
 }

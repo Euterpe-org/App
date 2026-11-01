@@ -1,37 +1,32 @@
 namespace Euterpe.Models.Games;
 
-public abstract partial class GameConfig
+public sealed partial class GameConfig(GameInfo info)
 {
     [JsonIgnore]
-    public abstract GameId Id { get; }
+    public GameInfo Info { get; } = info;
 
     [JsonIgnore]
-    public abstract string DisplayName { get; }
+    public IReadOnlyList<SetupOption> SetupOptions { get; } = CreateOptions(info.WizardPresets[WizardIdentity.Player]);
 
-    [JsonIgnore]
-    public abstract string SteamAppId { get; }
+    private static IReadOnlyList<SetupOption> CreateOptions(SetupOptionKinds preset)
+    {
+        SetupOption[] options =
+        [
+            new(SetupOptionKinds.MelonLoader, Setup_Task_MelonLoader, Setup_Task_MelonLoader_Description) { IsRequired = true },
+            new(SetupOptionKinds.DotNetRuntime, Setup_Task_DotNetRuntime, Setup_Task_DotNetRuntime_Description) { IsRequired = true },
+            new(SetupOptionKinds.EssentialMods, Setup_Task_EssentialMods, Setup_Task_EssentialMods_Description) { IsRequired = true },
+            new(SetupOptionKinds.UninstallConflicts, Setup_Task_UninstallConflicts, Setup_Task_UninstallConflicts_Description) { IsRequired = true },
+            new(SetupOptionKinds.ChartingTool, Setup_Task_ChartingTool, Setup_Task_ChartingTool_Description),
+            new(SetupOptionKinds.DotNetSdk, Setup_Task_DotNetSdk, Setup_Task_DotNetSdk_Description),
+            new(SetupOptionKinds.ModTemplate, Setup_Task_ModTemplate, Setup_Task_ModTemplate_Description),
+            new(SetupOptionKinds.EnvVariable, Setup_Task_EnvVariable, Setup_Task_EnvVariable_Description)
+        ];
 
-    [JsonIgnore]
-    public abstract string ExecutableName { get; }
+        foreach (var option in options)
+        {
+            option.ApplyPreset(preset);
+        }
 
-    [JsonIgnore]
-    public abstract string GameFolderName { get; }
-
-    [JsonIgnore]
-    public abstract string GameDataFolderName { get; }
-
-    [JsonIgnore]
-    public abstract string ModTemplatePackageName { get; }
-
-    [JsonIgnore]
-    public abstract string ModTemplateShortName { get; }
-
-    [JsonIgnore]
-    public abstract string PathEnvironmentVariableName { get; }
-
-    [JsonIgnore]
-    public abstract IReadOnlyList<SetupOption> SetupOptions { get; }
-
-    [JsonIgnore]
-    public abstract IReadOnlyDictionary<WizardIdentity, SetupOptionKinds> WizardPresets { get; }
+        return options;
+    }
 }

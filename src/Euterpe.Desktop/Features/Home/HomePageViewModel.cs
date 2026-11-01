@@ -44,7 +44,7 @@ public sealed partial class HomePageViewModel : ViewModelBase
         }
         else if (!GameSettingService.IsValidGameFolder())
         {
-            Logger.LogWarning("Stored {GameName} folder is invalid, opening game path repair", GameConfig.DisplayName);
+            Logger.LogWarning("Stored {GameName} folder is invalid, opening game path repair", GameConfig.Info.DisplayName);
             await SetupDialogService.ShowGamePathRepairAsync().ConfigureAwait(true);
         }
     }

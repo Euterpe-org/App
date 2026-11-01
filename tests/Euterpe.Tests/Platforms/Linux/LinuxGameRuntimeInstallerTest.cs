@@ -33,7 +33,7 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_GameLocalRuntimePresent_ReturnsTrue()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(Path.Combine(config.DotNetSharedFrameworkFolder, $"{RuntimeVersion}.36"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -44,7 +44,7 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_DotNetFolderWithoutSharedFramework_ReturnsFalse()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(config.DotNetRuntimeFolder);
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -55,7 +55,7 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_DifferentMajorVersionOnly_ReturnsFalse()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(Path.Combine(config.DotNetSharedFrameworkFolder, "9.0.0"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -66,7 +66,7 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_DifferentMinorVersionOnly_ReturnsFalse()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(Path.Combine(config.DotNetSharedFrameworkFolder, "8.1.0"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -77,10 +77,10 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_ProtonPrefixRuntimePresent_ReturnsTrue()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         var desktopRuntimeFolder = Path.Combine(
             _tempDir,
-            "steamapps", "compatdata", config.SteamAppId, "pfx", "drive_c", "Program Files", "dotnet", "shared", "Microsoft.WindowsDesktop.App");
+            "steamapps", "compatdata", config.Info.SteamAppId, "pfx", "drive_c", "Program Files", "dotnet", "shared", "Microsoft.WindowsDesktop.App");
         Directory.CreateDirectory(Path.Combine(desktopRuntimeFolder, $"{RuntimeVersion}.16"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -91,7 +91,7 @@ public sealed class LinuxGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_NothingInstalled_ReturnsFalse()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
 

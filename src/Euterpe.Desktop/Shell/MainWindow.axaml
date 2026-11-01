@@ -41,7 +41,7 @@
                     <DataTemplate
                         x:DataType="games:GameConfig">
                         <TextBlock
-                            Text="{Binding DisplayName, Mode=OneTime}" />
+                            Text="{Binding Info.DisplayName, Mode=OneTime}" />
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>

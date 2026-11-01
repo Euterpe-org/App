@@ -14,7 +14,7 @@ public sealed partial class ChartManageServiceTest
         IFileSystemService? fileSystemService = null) =>
         new()
         {
-            GameConfig = new MuseDashConfig(),
+            GameConfig = new GameConfig(GameInfo.MuseDash),
             Archive = IArchiveService.Mock(),
             ChartLocalService = localService,
             FileSystemService = fileSystemService ?? IFileSystemService.Mock(),

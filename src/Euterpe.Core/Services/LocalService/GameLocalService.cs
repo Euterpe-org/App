@@ -12,7 +12,7 @@ internal sealed class GameLocalService : IGameLocalService
         while (path.IsNullOrEmpty() || !await EnsureValidGameFolderAsync(path).ConfigureAwait(true))
         {
             path = await FileSystemPickerService.GetSingleFolderPathAsync(FolderDialog_Title_ChooseMuseDashFolder).ConfigureAwait(true);
-            Logger.LogInformation("Selected {GameName} folder: {Path}", GameConfig.DisplayName, path);
+            Logger.LogInformation("Selected {GameName} folder: {Path}", GameConfig.Info.DisplayName, path);
         }
 
         return path;

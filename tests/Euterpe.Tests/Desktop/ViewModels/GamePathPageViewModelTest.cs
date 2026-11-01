@@ -34,7 +34,7 @@ public sealed class GamePathPageViewModelTest
     [Test]
     public async Task SelectedFolder_Changed_WritesToGameConfig()
     {
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         var vm = NewViewModel(gameConfig: gameConfig);
 
         vm.SelectedFolder = "/games/musedash";
@@ -82,7 +82,7 @@ public sealed class GamePathPageViewModelTest
         Launcher = IPlatformLauncher.Mock(),
         Logger = NullLogger<GamePathPageViewModel>.Instance,
         State = null!,
-        GameConfig = gameConfig ?? new MuseDashConfig(),
+        GameConfig = gameConfig ?? new GameConfig(GameInfo.MuseDash),
         GamePaths = paths ?? IGamePathDiscovery.Mock(),
         FileSystemPickerService = null!
     };

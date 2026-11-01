@@ -33,7 +33,7 @@ public sealed partial class ShareImportDialogViewModelTest
         using var _ = Assert.Multiple();
         await Assert.That(viewModel.CanImport).IsFalse();
         await Assert.That(viewModel.StatusMessage)
-            .Contains(viewModel.Config.Games.First(game => game.Id == GameId.MuseDash2).DisplayName);
+            .Contains(GameInfo.MuseDash2.DisplayName);
     }
 
     [Test]

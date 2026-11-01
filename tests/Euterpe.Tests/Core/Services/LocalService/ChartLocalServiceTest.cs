@@ -31,7 +31,7 @@ public sealed class ChartLocalServiceTest
 
         var service = new ChartLocalService
         {
-            GameConfig = new MuseDashConfig { Folder = _chartFolder },
+            GameConfig = new GameConfig(GameInfo.MuseDash) { Folder = _chartFolder },
             Logger = Mock.Logger<ChartLocalService>(),
             MessagePackSerialization = serialization
         };

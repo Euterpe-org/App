@@ -19,7 +19,7 @@ public sealed partial class UpdateServiceTest
 
     private readonly MockLogger<UpdateService> _logger = Mock.Logger<UpdateService>();
 
-    private Config Config { get; } = new() { MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() };
+    private Config Config { get; } = new();
 
     private UpdateService CreateUpdateService(
         Config? config = null,

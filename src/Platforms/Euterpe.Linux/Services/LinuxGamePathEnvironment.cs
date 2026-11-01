@@ -5,13 +5,13 @@ internal sealed class LinuxGamePathEnvironment : IGamePathEnvironment
 {
     public bool IsSet()
     {
-        var envValue = Environment.GetEnvironmentVariable(GameConfig.PathEnvironmentVariableName);
+        var envValue = Environment.GetEnvironmentVariable(GameConfig.Info.PathEnvironmentVariableName);
         return !envValue.IsNullOrEmpty() && envValue == GameConfig.Folder;
     }
 
     public bool Set()
     {
-        Logger.LogInformation("Ask user to set {VariableName} environment variable to: {GameFolder}", GameConfig.PathEnvironmentVariableName, GameConfig.Folder);
+        Logger.LogInformation("Ask user to set {VariableName} environment variable to: {GameFolder}", GameConfig.Info.PathEnvironmentVariableName, GameConfig.Folder);
         MessageBoxService.NoticeConfirmOverlayAsync(MessageBox_Content_SetPathEnvironment_Linux(GameConfig.Folder)).ConfigureAwait(false);
         return true;
     }

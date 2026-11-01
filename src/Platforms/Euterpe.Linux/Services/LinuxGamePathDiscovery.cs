@@ -5,9 +5,9 @@ internal sealed class LinuxGamePathDiscovery : IGamePathDiscovery
 {
     public bool TryGetGameFolder([NotNullWhen(true)] out string? gameFolder)
     {
-        var relativePath = $"steamapps/common/{GameConfig.GameFolderName}";
+        var relativePath = $"steamapps/common/{GameInfo.GameFolderName}";
 
-        if (GamePathService.TryGetGameFolderFromVdf(GameConfig.SteamAppId, relativePath, out gameFolder))
+        if (GamePathService.TryGetGameFolderFromVdf(GameInfo.SteamAppId, relativePath, out gameFolder))
         {
             return true;
         }
@@ -30,7 +30,7 @@ internal sealed class LinuxGamePathDiscovery : IGamePathDiscovery
             return false;
         }
 
-        var exeName = GameConfig.ExecutableName;
+        var exeName = GameInfo.ExecutableName;
         var exePath = Path.Combine(folderPath, exeName);
         var dllPath = Path.Combine(folderPath, "GameAssembly.dll");
 
@@ -46,7 +46,7 @@ internal sealed class LinuxGamePathDiscovery : IGamePathDiscovery
 
     #region Injections
 
-    public required GameConfig GameConfig { get; init; }
+    public required GameInfo GameInfo { get; init; }
     public required IGamePathService GamePathService { get; init; }
     public required ILogger<LinuxGamePathDiscovery> Logger { get; init; }
 

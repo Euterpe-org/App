@@ -2,16 +2,16 @@ using Semver;
 
 namespace Euterpe.Tests.Models;
 
-[Category("MuseDashConfigTests")]
-[TestSubject(typeof(MuseDashConfig))]
-public sealed class MuseDashConfigTest
+[Category("GameConfigTests")]
+[TestSubject(typeof(GameConfig))]
+public sealed class GameConfigTest
 {
     private const string GameFolder = "/games/MuseDash";
 
     [Test]
     public async Task ComputedPaths_GameFolderConfigured_AreDerivedFromFolder()
     {
-        var game = new MuseDashConfig { Folder = GameFolder };
+        var game = new GameConfig(GameInfo.MuseDash) { Folder = GameFolder };
 
         using var _ = Assert.Multiple();
         await Assert.That(game.ModsFolder).IsEqualTo(Path.Combine(GameFolder, "Mods"));
@@ -25,7 +25,7 @@ public sealed class MuseDashConfigTest
     [Test]
     public async Task ChartsFolders_GameFolderConfigured_AreNestedUnderEuterpeChartsFolder()
     {
-        var game = new MuseDashConfig { Folder = GameFolder };
+        var game = new GameConfig(GameInfo.MuseDash) { Folder = GameFolder };
 
         using var _ = Assert.Multiple();
         await Assert.That(game.OnlineChartsFolder).IsEqualTo(Path.Combine(GameFolder, "Euterpe_Charts", "Online"));
@@ -35,14 +35,14 @@ public sealed class MuseDashConfigTest
     [Test]
     public async Task GameDataFolder_GameFolderConfigured_UsesGameDataFolderName()
     {
-        var game = new MuseDashConfig { Folder = GameFolder };
+        var game = new GameConfig(GameInfo.MuseDash) { Folder = GameFolder };
         await Assert.That(game.GameDataFolder).IsEqualTo(Path.Combine(GameFolder, "MuseDash_Data"));
     }
 
     [Test]
     public async Task UnityDependencyZipPath_UnityVersionProvided_IncludesVersion()
     {
-        var game = new MuseDashConfig { Folder = GameFolder };
+        var game = new GameConfig(GameInfo.MuseDash) { Folder = GameFolder };
 
         await Assert.That(game.UnityDependencyZipPath("2019.4.32")).IsEqualTo(
             Path.Combine(GameFolder, "MelonLoader", "Dependencies", "Il2CppAssemblyGenerator", "UnityDependencies_2019.4.32.zip"));
@@ -54,7 +54,7 @@ public sealed class MuseDashConfigTest
     [Arguments("not-a-version")]
     public async Task SettingMelonLoaderVersion_InvalidString_LeavesSemVersionNull(string? input)
     {
-        var game = new MuseDashConfig { MelonLoaderVersion = input };
+        var game = new GameConfig(GameInfo.MuseDash) { MelonLoaderVersion = input };
         await Assert.That(game.MelonLoaderSemVersion).IsNull();
     }
 
@@ -64,7 +64,7 @@ public sealed class MuseDashConfigTest
     [Arguments("0.6.0-rc1")]
     public async Task SettingMelonLoaderVersion_ValidString_ParsesSemVersion(string input)
     {
-        var game = new MuseDashConfig { MelonLoaderVersion = input };
+        var game = new GameConfig(GameInfo.MuseDash) { MelonLoaderVersion = input };
 
         using var _ = Assert.Multiple();
         await Assert.That(game.MelonLoaderSemVersion).IsNotNull();

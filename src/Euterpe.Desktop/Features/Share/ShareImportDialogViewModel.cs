@@ -44,7 +44,7 @@ public sealed partial class ShareImportDialogViewModel : ViewModelBase, IDialogC
 
         if (package.GameId != Config.ActiveGame)
         {
-            var gameName = Config.Games.FirstOrDefault(game => game.Id == package.GameId)?.DisplayName ?? package.GameId.ToString();
+            var gameName = Config.Games.FirstOrDefault(game => game.Info.Id == package.GameId)?.Info.DisplayName ?? package.GameId.ToString();
             SetStatus(XAML.Share_Import_WrongGame(gameName), true);
             return;
         }

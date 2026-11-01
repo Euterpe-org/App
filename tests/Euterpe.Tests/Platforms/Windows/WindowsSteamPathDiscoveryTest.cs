@@ -33,7 +33,7 @@ public sealed class WindowsSteamPathDiscoveryTest
 
     private WindowsSteamPathDiscovery CreateService(string steamFolder = "") => new()
     {
-        Config = new Config { SteamFolder = steamFolder, MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() },
+        Config = new Config { SteamFolder = steamFolder },
         Logger = _logger
     };
 

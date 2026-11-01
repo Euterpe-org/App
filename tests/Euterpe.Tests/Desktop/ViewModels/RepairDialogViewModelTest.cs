@@ -76,7 +76,7 @@ public sealed class RepairDialogViewModelTest
     public async Task PrepareForOptionAsync_AllOptionsSelected_ResetsStateAndSelectsOnlyMatchingOption()
     {
         var state = new SetupState();
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         foreach (var option in gameConfig.SetupOptions)
         {
             option.IsSelected = true;
@@ -97,7 +97,7 @@ public sealed class RepairDialogViewModelTest
     public async Task PrepareForOptionAsync_NoMatchingOption_AllOptionsDeselected()
     {
         var state = new SetupState();
-        var gameConfig = new MuseDashConfig();
+        var gameConfig = new GameConfig(GameInfo.MuseDash);
         gameConfig.SetupOptions[0].IsSelected = true;
 
         var executionPage = NewExecutionPage(gameConfig, state);
@@ -113,7 +113,7 @@ public sealed class RepairDialogViewModelTest
         Launcher = IPlatformLauncher.Mock(),
         Logger = NullLogger<GamePathPageViewModel>.Instance,
         State = null!,
-        GameConfig = new MuseDashConfig(),
+        GameConfig = new GameConfig(GameInfo.MuseDash),
         GamePaths = IGamePathDiscovery.Mock(),
         FileSystemPickerService = null!
     };
@@ -135,7 +135,7 @@ public sealed class RepairDialogViewModelTest
         ExecutionPageViewModel? executionPage = null)
     {
         var resolvedState = state ?? new SetupState();
-        var resolvedConfig = gameConfig ?? new MuseDashConfig();
+        var resolvedConfig = gameConfig ?? new GameConfig(GameInfo.MuseDash);
         return new RepairDialogViewModel
         {
             Launcher = IPlatformLauncher.Mock(),

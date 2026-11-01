@@ -5,7 +5,7 @@ internal sealed class WindowsGamePathEnvironment : IGamePathEnvironment
 {
     public bool IsSet()
     {
-        var envValue = Environment.GetEnvironmentVariable(GameConfig.PathEnvironmentVariableName);
+        var envValue = Environment.GetEnvironmentVariable(GameConfig.Info.PathEnvironmentVariableName);
         return !envValue.IsNullOrEmpty() && envValue == GameConfig.Folder;
     }
 
@@ -13,14 +13,14 @@ internal sealed class WindowsGamePathEnvironment : IGamePathEnvironment
     {
         try
         {
-            Logger.LogInformation("Set {VariableName} environment variable to: {GameFolder}", GameConfig.PathEnvironmentVariableName, GameConfig.Folder);
-            Environment.SetEnvironmentVariable(GameConfig.PathEnvironmentVariableName, GameConfig.Folder, EnvironmentVariableTarget.User);
+            Logger.LogInformation("Set {VariableName} environment variable to: {GameFolder}", GameConfig.Info.PathEnvironmentVariableName, GameConfig.Folder);
+            Environment.SetEnvironmentVariable(GameConfig.Info.PathEnvironmentVariableName, GameConfig.Folder, EnvironmentVariableTarget.User);
             MessageBoxService.SuccessOverlayAsync(MessageBox_Content_SetPathEnvironment_Windows(GameConfig.Folder)).ConfigureAwait(false);
             return true;
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Failed to set {VariableName} environment variable", GameConfig.PathEnvironmentVariableName);
+            Logger.LogError(ex, "Failed to set {VariableName} environment variable", GameConfig.Info.PathEnvironmentVariableName);
             return false;
         }
     }

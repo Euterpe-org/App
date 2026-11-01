@@ -58,7 +58,7 @@ public sealed class ModDevelopPanelViewModelTest
     {
         Launcher = IPlatformLauncher.Mock(),
         Logger = NullLogger<ModDevelopPanelViewModel>.Instance,
-        GameConfig = new MuseDashConfig(),
+        GameInfo = GameInfo.MuseDash,
         MessageBoxService = IMessageBoxService.Mock(),
         SdkInstaller = sdkInstaller ?? IDotNetSdkInstaller.Mock(),
         ModTemplateInstaller = modTemplate ?? IGameModTemplateInstaller.Mock(),

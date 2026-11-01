@@ -13,7 +13,7 @@ public sealed class LoggingPageViewModelTest
         var root = Directory.CreateTempSubdirectory("euterpe-logging-").FullName;
         try
         {
-            var gameConfig = new MuseDashConfig { Folder = root };
+            var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = root };
             Directory.CreateDirectory(gameConfig.MelonLoaderFolder);
             await File.WriteAllTextAsync(gameConfig.LatestLogPath, string.Empty);
             var launcher = IPlatformLauncher.Mock();
@@ -36,7 +36,7 @@ public sealed class LoggingPageViewModelTest
         var root = Directory.CreateTempSubdirectory("euterpe-logging-").FullName;
         try
         {
-            var gameConfig = new MuseDashConfig { Folder = root };
+            var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = root };
             Directory.CreateDirectory(gameConfig.MelonLoaderFolder);
             var launcher = IPlatformLauncher.Mock();
             var vm = NewViewModel(gameConfig, launcher);
@@ -58,7 +58,7 @@ public sealed class LoggingPageViewModelTest
         var root = Directory.CreateTempSubdirectory("euterpe-logging-").FullName;
         try
         {
-            var gameConfig = new MuseDashConfig { Folder = root };
+            var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = root };
             var launcher = IPlatformLauncher.Mock();
             var vm = NewViewModel(gameConfig, launcher);
 

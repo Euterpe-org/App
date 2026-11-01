@@ -15,12 +15,12 @@ public sealed class ModManagePanelViewModelTest
         var launcher = IPlatformLauncher.Mock();
         var openedFiles = new List<string>();
         launcher.OpenFileAsync(Any<string>()).Callback(p => openedFiles.Add(p));
-        var gameConfig = new MuseDashConfig { Folder = "/games/musedash" };
+        var gameConfig = new GameConfig(GameInfo.MuseDash) { Folder = "/games/musedash" };
         var vm = new ModManagePanelViewModel
         {
             Launcher = launcher,
             Logger = NullLogger<ModManagePanelViewModel>.Instance,
-            Config = new Config { MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() },
+            Config = new Config(),
             GameConfig = gameConfig,
             ModManageService = IModManageService.Mock(),
             SelectedMod = new ModDto { Name = "TestMod", ConfigFile = "config.json" }
@@ -112,8 +112,8 @@ public sealed class ModManagePanelViewModelTest
     {
         Launcher = IPlatformLauncher.Mock(),
         Logger = NullLogger<ModManagePanelViewModel>.Instance,
-        Config = new Config { MuseDash = new MuseDashConfig(), MuseDash2 = new MuseDash2Config() },
-        GameConfig = new MuseDashConfig(),
+        Config = new Config(),
+        GameConfig = new GameConfig(GameInfo.MuseDash),
         ModManageService = modManageService ?? IModManageService.Mock()
     };
 }

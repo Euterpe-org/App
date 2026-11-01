@@ -34,7 +34,7 @@ public sealed class WindowsGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_GameLocalRuntimePresent_ReturnsTrue()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(Path.Combine(config.DotNetSharedFrameworkFolder, $"{RuntimeVersion}.36"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -45,7 +45,7 @@ public sealed class WindowsGameRuntimeInstallerTest
     [Test]
     public async Task CheckInstalledAsync_MelonLoaderLocalRuntimePresent_ReturnsTrue()
     {
-        var config = new MuseDashConfig { Folder = _tempDir };
+        var config = new GameConfig(GameInfo.MuseDash) { Folder = _tempDir };
         Directory.CreateDirectory(Path.Combine(config.MelonLoaderDotNetSharedFrameworkFolder, $"{RuntimeVersion}.16"));
 
         var installed = await CreateInstaller(config).CheckInstalledAsync(RuntimeVersion);
@@ -57,7 +57,7 @@ public sealed class WindowsGameRuntimeInstallerTest
     public async Task InstallAsync_RuntimeVersion_DownloadsMatchingRuntime()
     {
         var downloadManager = IAppDownloadManager.Mock();
-        var installer = CreateInstaller(new MuseDashConfig { Folder = _tempDir }, downloadManager);
+        var installer = CreateInstaller(new GameConfig(GameInfo.MuseDash) { Folder = _tempDir }, downloadManager);
 
         await installer.InstallAsync(RuntimeVersion);
 

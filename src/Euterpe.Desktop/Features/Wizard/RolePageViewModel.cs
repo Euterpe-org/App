@@ -47,10 +47,10 @@ public sealed class RolePageViewModel : SetupPageViewModelBase
         _applyingPreset = true;
         try
         {
-            var preset = GameConfig.WizardPresets[identity];
+            var preset = GameConfig.Info.WizardPresets[identity];
             foreach (var option in Options)
             {
-                option.IsSelected = preset.HasFlag(option.Kinds);
+                option.ApplyPreset(preset);
             }
         }
         finally
@@ -62,11 +62,10 @@ public sealed class RolePageViewModel : SetupPageViewModelBase
 
     private WizardIdentity ComputeIdentity()
     {
-        var selected = Options.Where(t => t.IsSelected)
-            .Select(x => x.Kinds)
-            .Aggregate(SetupOptionKinds.None, (mask, k) => mask | k);
+        var selected = Options.Where(static option => !option.IsRequired && option.IsSelected)
+            .Aggregate(SetupOptionKinds.None, static (mask, option) => mask | option.Kinds);
 
-        foreach (var (identity, preset) in GameConfig.WizardPresets)
+        foreach (var (identity, preset) in GameConfig.Info.WizardPresets)
         {
             if (preset == selected)
             {

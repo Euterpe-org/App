@@ -65,9 +65,11 @@ public sealed partial class JsonSerializationServiceTest
         await Assert.That(actual.SteamExecPath).IsEqualTo(@"C:\Program Files (x86)\SteamLibrary\steam.exe");
         await Assert.That(actual.CacheFolder).IsEqualTo("Cache");
         await Assert.That(actual.ActiveGame).IsEqualTo(GameId.MuseDash2);
+        await Assert.That(actual.MuseDash.Info).IsSameReferenceAs(GameInfo.MuseDash);
         await Assert.That(actual.MuseDash.Folder).IsEqualTo(@"C:\Program Files (x86)\SteamLibrary\steamapps\common\Muse Dash");
         await Assert.That(actual.MuseDash.GameMode).IsEqualTo(GameMode.Vanilla);
         await Assert.That(actual.MuseDash.SetupCompleted).IsTrue();
+        await Assert.That(actual.MuseDash2.Info).IsSameReferenceAs(GameInfo.MuseDash2);
         await Assert.That(actual.MuseDash2.Folder).IsEqualTo(@"D:\Games\Muse Dash 2");
         await Assert.That(actual.MuseDash2.GameMode).IsEqualTo(GameMode.Vanilla);
         await Assert.That(actual.MuseDash2.SetupCompleted).IsTrue();
