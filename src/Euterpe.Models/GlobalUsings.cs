@@ -1,12 +1,9 @@
 global using System.Text.Json.Serialization;
 global using CommunityToolkit.Mvvm.ComponentModel;
 global using Euterpe.Localization;
-global using Euterpe.Models.Auth;
-global using Euterpe.Models.Charts;
 global using Euterpe.Models.Common;
 global using Euterpe.Models.Games;
 global using Euterpe.Models.Mods;
-global using Euterpe.Models.Playback;
 global using Euterpe.Models.Setup;
 global using Euterpe.Models.Wizard;
 global using Euterpe.Shared;

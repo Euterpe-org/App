@@ -1,16 +1,12 @@
 global using System.Diagnostics.CodeAnalysis;
-global using System.Net.Http;
 global using Downloader;
 global using DynamicData;
 global using Euterpe.Models;
-global using Euterpe.Models.Auth;
 global using Euterpe.Models.Charts;
 global using Euterpe.Models.Common;
-global using Euterpe.Models.Games;
 global using Euterpe.Models.Mods;
 global using Euterpe.Models.Progress;
 global using Euterpe.Models.Setup;
 global using Euterpe.Models.Sharing;
-global using Euterpe.Models.Wizard;
 global using Euterpe.Shared.Attributes;
 global using Euterpe.Shared.DependencyInjection;
