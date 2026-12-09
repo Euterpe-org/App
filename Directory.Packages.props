@@ -31,8 +31,8 @@
         <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="18.12.2"/>
         <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0"/>
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0"/>
-        <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0"/>
-        <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1"/>
+        <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1"/>
+        <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0"/>
         <PackageVersion Include="Nerdbank.MessagePack" Version="1.4.108"/>
         <PackageVersion Include="NetEscapades.EnumGenerators" Version="1.0.0-beta21"/>
         <PackageVersion Include="NLog" Version="6.2.2"/>
@@ -49,7 +49,7 @@
         <PackageVersion Include="Semi.Avalonia" Version="12.1.0.2"/>
         <PackageVersion Include="Semver" Version="3.0.0"/>
         <PackageVersion Include="SoundFlow" Version="1.4.2"/>
-        <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.0"/>
+        <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1"/>
         <PackageVersion Include="Tmds.DBus.Generator" Version="0.95.3"/>
         <PackageVersion Include="Tmds.DBus.Protocol" Version="0.95.2"/>
         <PackageVersion Include="TUnit" Version="1.83.0"/>
