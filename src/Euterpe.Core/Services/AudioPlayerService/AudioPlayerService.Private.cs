@@ -1,6 +1,7 @@
 using Avalonia.Threading;
 using SoundFlow.Abstracts.Devices;
 using SoundFlow.Components;
+using SoundFlow.Metadata.Models;
 using SoundFlow.Providers;
 using SoundFlow.Structs;
 
@@ -8,33 +9,48 @@ namespace Euterpe.Core;
 
 internal sealed partial class AudioPlayerService
 {
+    private async Task<byte[]> ReadAudioAsync(string filePath, CancellationToken cancellationToken)
+    {
+        using var file = FileSystemService.TryOpenSharedReadFile(filePath) ?? throw new IOException(filePath);
+        var audio = new byte[file.Length];
+        await file.ReadExactlyAsync(audio, cancellationToken).ConfigureAwait(false);
+        return audio;
+    }
+
     private SoundPlayer CreatePlayer(byte[] audio)
     {
-        var stream = new StreamDataProvider(Engine, new MemoryStream(audio, false));
+        var stream = new StreamDataProvider(Engine, new MemoryStream(audio, false), new ReadOptions
+        {
+            ReadTags = false,
+            ReadAlbumArt = false,
+            DurationAccuracy = DurationAccuracy.FastEstimate
+        });
+        var channels = stream.FormatInfo!.ChannelCount;
         var format = new AudioFormat
         {
             Format = stream.SampleFormat,
-            Channels = stream.FormatInfo!.ChannelCount,
-            Layout = AudioFormat.GetLayoutFromChannels(stream.FormatInfo.ChannelCount),
+            Channels = channels,
+            Layout = AudioFormat.GetLayoutFromChannels(channels),
             SampleRate = stream.SampleRate
         };
 
-        return new SoundPlayer(Engine, format, new ResilientSoundDataProvider(stream, Logger));
+        var provider = new ResilientSoundDataProvider(stream, Logger);
+        provider.EndOfStreamReached += OnEndOfStreamReached;
+        return new SoundPlayer(Engine, format, provider);
     }
 
-    private void Activate(SoundPlayer player)
-    {
-        _player = player;
-
-        // PlaybackEnded fires on the audio render thread; a player stopped or replaced since then is ignored.
-        player.PlaybackEnded += (_, _) => Dispatcher.UIThread.Post(() =>
+    private void OnEndOfStreamReached(object? sender, EventArgs args) =>
+        Dispatcher.UIThread.Post(() =>
         {
-            if (_player == player)
+            if (ReferenceEquals(_player?.DataProvider, sender))
             {
                 Stop();
             }
         });
 
+    private void Activate(SoundPlayer player)
+    {
+        _player = player;
         EnsureDevice(player.Format).MasterMixer.AddComponent(player);
         if (PlaybackState.Status is PlaybackStatus.Playing)
         {
@@ -51,22 +67,37 @@ internal sealed partial class AudioPlayerService
             return existing;
         }
 
-        _device?.Dispose();
-        _device = Engine.InitializePlaybackDevice(null, format);
-        _device.Start();
-        return _device;
+        var previous = _device;
+        _device = null;
+        previous?.Dispose();
+        var device = Engine.InitializePlaybackDevice(null, format);
+        try
+        {
+            device.Start();
+        }
+        catch
+        {
+            device.Dispose();
+            throw;
+        }
+
+        return _device = device;
     }
 
     private void StopPlayer()
     {
-        if (_player is null)
+        var loading = _playCts;
+        _playCts = null;
+        loading?.Cancel();
+
+        if (_player is not { } player)
         {
             return;
         }
 
-        _player.Stop();
-        _device?.MasterMixer.RemoveComponent(_player);
-        _player.Dispose();
         _player = null;
+        player.Pause();
+        player.Parent?.RemoveComponent(player);
+        player.Dispose();
     }
 }

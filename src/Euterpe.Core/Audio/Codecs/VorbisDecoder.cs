@@ -8,17 +8,17 @@ internal sealed class VorbisDecoder : ISoundDecoder
 {
     private readonly bool _canSeek;
     private readonly VorbisReader _reader;
+    private int? _length;
     private bool _endOfStreamReached;
 
     public VorbisDecoder(Stream stream)
     {
         _canSeek = stream.CanSeek;
         _reader = new VorbisReader(stream, false);
-        Length = (int)(_reader.TotalSamples * _reader.Channels);
     }
 
     public bool IsDisposed { get; private set; }
-    public int Length { get; }
+    public int Length => _length ??= (int)(_reader.TotalSamples * _reader.Channels);
     public SampleFormat SampleFormat => SampleFormat.F32;
     public int Channels => _reader.Channels;
     public int SampleRate => _reader.SampleRate;
@@ -49,6 +49,8 @@ internal sealed class VorbisDecoder : ISoundDecoder
             return false;
         }
 
+        // NVorbis needs the complete page index to recognize a seek to the exact end.
+        _ = Length;
         _reader.SeekTo(sampleOffset / Channels);
         _endOfStreamReached = false;
         return true;

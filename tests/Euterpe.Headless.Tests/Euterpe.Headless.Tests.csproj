@@ -19,6 +19,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <None Include="../Euterpe.Tests/Core/Audio/Codecs/Fixtures/Tone.ogg" Link="Fixtures/Tone.ogg" CopyToOutputDirectory="PreserveNewest"/>
         <ProjectReference Include="..\..\src\Euterpe.Controls\Euterpe.Controls.csproj"/>
         <ProjectReference Include="..\..\src\Euterpe.Desktop\Euterpe.Desktop.csproj"/>
     </ItemGroup>

@@ -13,17 +13,15 @@ internal sealed partial class AudioPlayerService : IAudioPlayerService
     public async Task PlayAsync(string key, string filePath)
     {
         StopPlayer();
-        PlaybackState.Set(PlaybackStatus.Playing, key);
-
-        _playCts?.Cancel();
-        var cts = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
         _playCts = cts;
+        PlaybackState.Set(PlaybackStatus.Playing, key);
 
         try
         {
-            var audio = await File.ReadAllBytesAsync(filePath, cts.Token).ConfigureAwait(true);
+            var audio = await ReadAudioAsync(filePath, cts.Token).ConfigureAwait(true);
             var player = await Task.Run(() => CreatePlayer(audio), cts.Token).ConfigureAwait(true);
-            if (cts.IsCancellationRequested)
+            if (_playCts != cts)
             {
                 player.Dispose();
                 return;
@@ -31,17 +29,20 @@ internal sealed partial class AudioPlayerService : IAudioPlayerService
 
             Activate(player);
         }
-        catch (OperationCanceledException)
-        {
-            // Superseded by a newer play or stopped mid-load; not a failure.
-        }
         catch (Exception ex)
         {
-            Logger.LogWarning(ex, "Failed to start audio playback for {FilePath}", filePath);
-            if (!cts.IsCancellationRequested)
+            if (_playCts == cts)
             {
+                Logger.LogWarning(ex, "Failed to start audio playback for {FilePath}", filePath);
                 Stop();
                 NotificationService.ErrorLight(Notification_Content_Audio_Play_Failed);
+            }
+        }
+        finally
+        {
+            if (_playCts == cts)
+            {
+                _playCts = null;
             }
         }
     }
@@ -66,21 +67,21 @@ internal sealed partial class AudioPlayerService : IAudioPlayerService
 
     public void Stop()
     {
-        _playCts?.Cancel();
         StopPlayer();
         PlaybackState.Set(PlaybackStatus.Idle, null);
     }
 
     public void Dispose()
     {
-        _playCts?.Cancel();
-        StopPlayer();
+        Stop();
         _device?.Dispose();
+        _device = null;
     }
 
     #region Injections
 
     public required AudioEngine Engine { get; init; }
+    public required IFileSystemService FileSystemService { get; init; }
     public required PlaybackState PlaybackState { get; init; }
     public required ILogger<AudioPlayerService> Logger { get; init; }
     public required INotificationService NotificationService { get; init; }

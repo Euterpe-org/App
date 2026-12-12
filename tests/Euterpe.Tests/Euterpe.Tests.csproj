@@ -31,7 +31,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="Core\Audio\Codecs\Fixtures\Tone.ogg" CopyToOutputDirectory="PreserveNewest" TargetPath="Fixtures\Tone.ogg"/>
+        <None Update="Core\Audio\Codecs\Fixtures\*.ogg" CopyToOutputDirectory="PreserveNewest" TargetPath="Fixtures\%(Filename)%(Extension)"/>
     </ItemGroup>
 
 </Project>
