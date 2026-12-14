@@ -420,16 +420,16 @@
                 <!--  Chart grid: the panel sizes every card like the first one, so card content must never collapse  -->
                 <ScrollViewer
                     HorizontalScrollBarVisibility="Disabled">
-                    <ItemsControl
+                    <e:ChartCardItemsControl
                         ItemsSource="{Binding Charts}">
-                        <ItemsControl.ItemsPanel>
+                        <e:ChartCardItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <labs:VirtualizingWrapPanel
                                     CacheRows="0"
                                     SpacingMode="None" />
                             </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
+                        </e:ChartCardItemsControl.ItemsPanel>
+                        <e:ChartCardItemsControl.ItemTemplate>
                             <DataTemplate
                                 x:DataType="vm:ChartManageItemViewModel">
                                 <Border
@@ -452,7 +452,7 @@
                                     <StackPanel
                                         Spacing="6">
                                         <!--  Cover: click toggles play/pause  -->
-                                        <Button
+                                        <e:ChartCardButton
                                             Classes="Transparent"
                                             Command="{Binding $parent[UserControl].DataContext.ActivateChartCommand}"
                                             CommandParameter="{Binding}"
@@ -471,7 +471,7 @@
                                                         Path="Chart.FolderPath" />
                                                 </MultiBinding>
                                             </Classes.Playing>
-                                            <Button.Styles>
+                                            <e:ChartCardButton.Styles>
                                                 <!--  A local RenderTransform would outrank the :pointerover setter, so both live here  -->
                                                 <Style
                                                     Selector="Border.playDisc">
@@ -497,7 +497,7 @@
                                                     Selector="Button.Playing PathIcon.playPauseIcon">
                                                     <Setter Property="Data" Value="{StaticResource SemiIconPause}" />
                                                 </Style>
-                                            </Button.Styles>
+                                            </e:ChartCardButton.Styles>
 
                                             <!--  1:1 square cover; the card width is fixed so the cover is a constant 164  -->
                                             <Panel
@@ -609,7 +609,7 @@
                                                     Margin="4"
                                                     VerticalAlignment="Top" />
                                             </Panel>
-                                        </Button>
+                                        </e:ChartCardButton>
 
                                         <!--  Author / title / charters  -->
                                         <StackPanel
@@ -622,7 +622,7 @@
                                                 TextTrimming="CharacterEllipsis" />
 
                                             <!--  Title -> web chart detail page (online charts only)  -->
-                                            <Button
+                                            <e:ChartCardButton
                                                 Classes="Transparent Link"
                                                 Command="{Binding $parent[UserControl].DataContext.OpenUrlCommand}"
                                                 CommandParameter="{Binding Chart.DetailUrl}"
@@ -638,7 +638,7 @@
                                                     MaxLines="1"
                                                     Text="{Binding Chart.Manifest.Meta.Name}"
                                                     TextTrimming="CharacterEllipsis" />
-                                            </Button>
+                                            </e:ChartCardButton>
                                             <TextBlock
                                                 FontSize="12"
                                                 MaxLines="1"
@@ -674,7 +674,7 @@
                                         <Grid
                                             ColumnDefinitions="*,Auto"
                                             MinHeight="18">
-                                            <Button
+                                            <e:ChartCardButton
                                                 Grid.Column="0"
                                                 Classes="Transparent Link"
                                                 Command="{Binding $parent[UserControl].DataContext.OpenUrlCommand}"
@@ -694,7 +694,7 @@
                                                     Opacity="0.55"
                                                     Text="{Binding Chart.UploaderDisplay.Value}"
                                                     TextTrimming="CharacterEllipsis" />
-                                            </Button>
+                                            </e:ChartCardButton>
                                             <Panel
                                                 Grid.Column="1"
                                                 VerticalAlignment="Center">
@@ -705,7 +705,7 @@
                                                     HorizontalAlignment="Right"
                                                     Text="{Binding Chart.SizeDisplay}"
                                                     VerticalAlignment="Center" />
-                                                <Button
+                                                <e:ChartCardButton
                                                     Classes="Transparent"
                                                     Command="{Binding $parent[UserControl].DataContext.RemoveChartCommand}"
                                                     CommandParameter="{Binding Chart}"
@@ -719,7 +719,7 @@
                                                     ToolTip.Tip="{Localize ChartManage_Delete}"
                                                     VerticalAlignment="Center"
                                                     Width="22">
-                                                    <Button.Styles>
+                                                    <e:ChartCardButton.Styles>
                                                         <Style
                                                             Selector="PathIcon">
                                                             <Setter Property="Opacity" Value="0.5" />
@@ -729,19 +729,19 @@
                                                             <Setter Property="Foreground" Value="{DynamicResource SemiColorDanger}" />
                                                             <Setter Property="Opacity" Value="1" />
                                                         </Style>
-                                                    </Button.Styles>
+                                                    </e:ChartCardButton.Styles>
                                                     <PathIcon
                                                         Data="{StaticResource SemiIconDelete}"
                                                         Height="13"
                                                         Width="13" />
-                                                </Button>
+                                                </e:ChartCardButton>
                                             </Panel>
                                         </Grid>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        </e:ChartCardItemsControl.ItemTemplate>
+                    </e:ChartCardItemsControl>
                 </ScrollViewer>
             </Panel>
         </Grid>

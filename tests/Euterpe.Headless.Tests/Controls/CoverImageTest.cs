@@ -235,6 +235,40 @@ public sealed class CoverImageTest : HeadlessTest
     });
 
     [Test]
+    [NotInParallel("AsyncImage.DefaultRemoteLoader")]
+    public Task Source_ClearedAndReboundAfterAnimationLoads_ClearsImageWhileReplacementLoads() => RunOnUI(async () =>
+    {
+        var path = CreateTempWebp(MinimalAnimatedWebp);
+        var previousLoader = AsyncImage.DefaultRemoteLoader;
+        var replacement = new TaskCompletionSource<Stream?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            var replacementUri = new Uri("https://euterpe-org.com/replacement/cover.webp");
+            var loader = IRemoteImageLoader.Mock();
+            loader.OpenReadAsync(replacementUri, Any<CancellationToken>()).ReturnsAsync(replacement.Task);
+            AsyncImage.DefaultRemoteLoader = loader;
+            var cover = Show(new CoverImage { Source = new Uri(path).AbsoluteUri });
+            var original = await WaitForAnimatedSource(cover);
+
+            cover.Source = null;
+            cover.Source = replacementUri.AbsoluteUri;
+            await Assert.That(AnimatedPart(cover).Source).IsNull();
+            await WaitUntil(() => original is not null && IsDisposed(original));
+            await Assert.That(IsDisposed(original!)).IsTrue();
+
+            replacement.SetResult(new MemoryStream(MinimalWebp, false));
+            var current = await WaitForAnimatedSource(cover);
+            await Assert.That(current?.FrameCount).IsEqualTo(1);
+        }
+        finally
+        {
+            replacement.TrySetResult(null);
+            AsyncImage.DefaultRemoteLoader = previousLoader;
+            DeleteTempWebp(path);
+        }
+    });
+
+    [Test]
     public Task AttachToVisualTree_AnimatedSourceAfterDetach_RebuildsAnimatedSource() => RunOnUI(async () =>
     {
         var path = CreateTempWebp(MinimalAnimatedWebp);

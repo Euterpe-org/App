@@ -57,6 +57,13 @@ public sealed partial class CoverImage : TemplatedControl
     private async Task LoadAsync(string? source)
     {
         CancelLoad();
+        if (source is null)
+        {
+            // A recycled card can bind its next cover before the dispatcher runs again.
+            _ = SetSourceAsync(null);
+            return;
+        }
+
         _loadCts = new CancellationTokenSource();
         var token = _loadCts.Token;
         var bytes = await ReadSourceAsync(source, token).ConfigureAwait(false);
@@ -97,7 +104,7 @@ public sealed partial class CoverImage : TemplatedControl
         _loadCts = null;
     }
 
-    private static async Task<byte[]?> ReadSourceAsync(string? source, CancellationToken token)
+    private static async Task<byte[]?> ReadSourceAsync(string source, CancellationToken token)
     {
         if (!Uri.TryCreate(source, UriKind.Absolute, out var uri))
         {
