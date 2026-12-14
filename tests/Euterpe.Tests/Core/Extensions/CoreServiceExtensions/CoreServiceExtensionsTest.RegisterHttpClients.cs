@@ -1,6 +1,9 @@
 using System.Net;
+using System.Net.Sockets;
+using Downloader;
 using Euterpe.Core.Extensions;
 using Euterpe.Core.Http.Clients;
+using Euterpe.Tests.TestSupport;
 using Microsoft.Extensions.DependencyInjection;
 using TUnit.Mocks.Http;
 
@@ -8,6 +11,71 @@ namespace Euterpe.Tests.Core.Extensions;
 
 public sealed partial class CoreServiceExtensionsTest
 {
+    public static IEnumerable<string> HttpClientNames() => ["", nameof(EuterpeApi.Public), Refit.UniqueName.ForType<IEuterpeHealthClient>()];
+
+    [Test]
+    [MethodDataSource(nameof(HttpClientNames))]
+    [Timeout(5_000)]
+    public async Task RegisterHttpClients_IPv6Stalls_CompletesOverIPv4(string clientName, CancellationToken cancellationToken)
+    {
+        var services = new ServiceCollection();
+        services.RegisterHttpClients();
+        services.AddHttpClient(clientName).UseSocketsHttpHandler(static (handler, _) => handler.UseProxy = false);
+        await using var provider = services.BuildServiceProvider();
+        using var client = provider.GetRequiredService<IHttpClientFactory>().CreateClient(clientName);
+        await CheckIPv4FallbackAsync(client.GetStringAsync, cancellationToken).ConfigureAwait(false);
+    }
+
+    [Test]
+    [Timeout(5_000)]
+    public async Task RegisterHttpClients_IPv6Stalls_DownloadsOverIPv4(CancellationToken cancellationToken)
+    {
+        var services = new ServiceCollection();
+        services.RegisterHttpClients();
+        await using var provider = services.BuildServiceProvider();
+        await using var downloader = provider.GetRequiredService<Func<DownloadService>>()();
+        await CheckIPv4FallbackAsync(async (uri, token) =>
+        {
+            var proxy = HttpClient.DefaultProxy;
+            Skip.Unless(proxy.IsBypassed(uri) || proxy.GetProxy(uri) is not { } route || route == uri, "Requires direct access to localhost");
+            using var stream = await downloader.DownloadFileTaskAsync(uri.AbsoluteUri, token).ConfigureAwait(false);
+            using var reader = new StreamReader(stream);
+            return await reader.ReadToEndAsync(token).ConfigureAwait(false);
+        }, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static async Task CheckIPv4FallbackAsync(Func<Uri, CancellationToken, Task<string>> fetch, CancellationToken cancellationToken)
+    {
+        var addresses = await Dns.GetHostAddressesAsync("localhost", cancellationToken).ConfigureAwait(false);
+        Skip.Unless(addresses.Contains(IPAddress.IPv6Loopback) && addresses.Contains(IPAddress.Loopback), "Requires dual-stack localhost");
+
+        using var stalled = new TcpListener(IPAddress.IPv6Loopback, 0);
+        using var queued = await stalled.FillQueueAsync(cancellationToken).ConfigureAwait(false);
+        var port = ((IPEndPoint)stalled.LocalEndpoint).Port;
+
+        using var listener = new TcpListener(IPAddress.Loopback, port);
+        listener.Start();
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromSeconds(2));
+        var request = fetch(new Uri($"http://localhost:{port}/file"), deadline.Token);
+        while (!request.IsCompleted)
+        {
+            var accept = listener.AcceptTcpClientAsync(deadline.Token).AsTask();
+            if (await Task.WhenAny(request, accept).ConfigureAwait(false) == request)
+            {
+                break;
+            }
+
+            using var connection = await accept.ConfigureAwait(false);
+            var stream = connection.GetStream();
+            using var reader = new StreamReader(stream);
+            while (await reader.ReadLineAsync(deadline.Token).ConfigureAwait(false) is { Length: > 0 }) { }
+            await stream.WriteAsync("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 2\r\n\r\nok"u8.ToArray(), deadline.Token).ConfigureAwait(false);
+        }
+
+        await Assert.That(await request.ConfigureAwait(false)).IsEqualTo("ok");
+    }
+
     private static ServiceProvider BuildRefitPipelineProvider(
         string clientName,
         IAuthService authService,

@@ -1,4 +1,5 @@
 using Euterpe.Core.Audio.Codecs;
+using Euterpe.Core.Http;
 using Euterpe.Core.Http.Handlers;
 using Euterpe.Core.Http.Listeners;
 using Euterpe.Core.Http.Resilience;
@@ -40,7 +41,7 @@ public static class CoreServiceExtensions
             services.AddSingleton<Func<DownloadService>>(sp =>
             {
                 var handler = sp.GetRequiredService<TokenQueryHandler>();
-                handler.InnerHandler = new SocketsHttpHandler();
+                handler.InnerHandler = HappyEyeballs.CreateHandler();
 
                 return () => new DownloadService(new DownloadConfiguration
                 {
@@ -54,6 +55,7 @@ public static class CoreServiceExtensions
 
             services.ConfigureHttpClientDefaults(builder =>
             {
+                builder.UseSocketsHttpHandler(static (handler, _) => handler.ConnectCallback = HappyEyeballs.ConnectAsync);
                 builder.AddHttpMessageHandler<LoggingHandler>();
                 builder.AddHttpMessageHandler<ServerErrorHandler>();
             });
@@ -75,7 +77,7 @@ public static class CoreServiceExtensions
                 .AddStandardResilienceHandler(HttpResiliencePolicies.ConfigureApi);
             services.AddEuterpeRefitClient<IEuterpeTelemetryClient>(nameof(EuterpeApi.Telemetry), EuterpeApi.Telemetry.BasePath);
 
-            services.AddRefitGeneratedClient<IEuterpeHealthClient>()
+            services.AddRefitGeneratedClient<IEuterpeHealthClient>(new RefitSettings { HttpMessageHandlerFactory = HappyEyeballs.CreateHandler })
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri(EuterpeWeb.BaseUrl))
                 .AddStandardResilienceHandler(HttpResiliencePolicies.ConfigureHealthCheck);
         }
