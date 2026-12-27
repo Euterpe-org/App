@@ -9,37 +9,37 @@ public static partial class ServiceExtensions
         public void RegisterDesktopServices()
         {
             builder.RegisterType<AppLifetimeService>().As<IAppLifetimeService>().SingleInstance();
-            builder.RegisterType<DialogService>().As<IDialogService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<FileSystemPickerService>().As<IFileSystemPickerService>().PropertiesAutowired().SingleInstance();
+            builder.RegisterType<DialogService>().As<IDialogService>().SingleInstance();
+            builder.RegisterType<FileSystemPickerService>().As<IFileSystemPickerService>().SingleInstance();
             builder.RegisterType<MessageBoxService>().As<IMessageBoxService>().SingleInstance();
-            builder.RegisterType<NotificationService>().As<INotificationService>().As<INotificationServiceWiring>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<ResourceService>().As<IResourceService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<UpdateService>().As<IUpdateService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<VelopackFileDownloader>().As<IFileDownloader>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<TopLevelProxy>().PropertiesAutowired().SingleInstance();
+            builder.RegisterType<NotificationService>().As<INotificationService>().As<INotificationServiceWiring>().SingleInstance();
+            builder.RegisterType<ResourceService>().As<IResourceService>().SingleInstance();
+            builder.RegisterType<UpdateService>().As<IUpdateService>().SingleInstance();
+            builder.RegisterType<VelopackFileDownloader>().As<IFileDownloader>().SingleInstance();
+            builder.RegisterType<TopLevelProxy>().SingleInstance();
         }
 
         public void RegisterInternalServices()
         {
             // Self Services
-            builder.RegisterType<AppInitializer>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<SystemActivationService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<GameSwitcher>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<LocalizationService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<NavigationService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<UpdateDialogService>().PropertiesAutowired().SingleInstance();
+            builder.RegisterType<AppInitializer>().SingleInstance();
+            builder.RegisterType<SystemActivationService>().SingleInstance();
+            builder.RegisterType<GameSwitcher>().SingleInstance();
+            builder.RegisterType<LocalizationService>().SingleInstance();
+            builder.RegisterType<NavigationService>().SingleInstance();
+            builder.RegisterType<UpdateDialogService>().SingleInstance();
 
-            builder.RegisterType<UpdateDialogViewModel>().PropertiesAutowired().InstancePerDependency();
+            builder.RegisterType<UpdateDialogViewModel>().InstancePerDependency();
 
             // Auto Activate Services
-            builder.RegisterType<LiveLogService>().PropertiesAutowired().SingleInstance().AutoActivate();
+            builder.RegisterType<LiveLogService>().SingleInstance().AutoActivate();
         }
 
         public void RegisterPerGameAppServices()
         {
-            builder.RegisterType<ProgressDialogService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<SetupDialogService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<ShareImportDialogService>().PropertiesAutowired().InstancePerLifetimeScope();
+            builder.RegisterType<ProgressDialogService>().InstancePerLifetimeScope();
+            builder.RegisterType<SetupDialogService>().InstancePerLifetimeScope();
+            builder.RegisterType<ShareImportDialogService>().InstancePerLifetimeScope();
         }
     }
 }

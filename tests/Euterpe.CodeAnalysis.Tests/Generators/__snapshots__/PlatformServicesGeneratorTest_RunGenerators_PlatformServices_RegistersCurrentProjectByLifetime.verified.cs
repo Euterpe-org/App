@@ -19,8 +19,8 @@ internal sealed class PlatformServices : global::Euterpe.IPlatformServices
     public static void RegisterServices(global::Autofac.ContainerBuilder builder)
     {
         #pragma warning disable CA1416
-        builder.RegisterType<global::Sample.WindowsGamePathDiscovery>().As<global::Euterpe.Abstractions.IGamePathDiscovery>().PropertiesAutowired().InstancePerMatchingLifetimeScope(global::Euterpe.IocContainer.GameScopeTag);
-        builder.RegisterType<global::Sample.WindowsLauncher>().As<global::Euterpe.Abstractions.IPlatformLauncher>().PropertiesAutowired().SingleInstance();
+        builder.RegisterType<global::Sample.WindowsGamePathDiscovery>().As<global::Euterpe.Abstractions.IGamePathDiscovery>().InstancePerMatchingLifetimeScope(global::Euterpe.IocContainer.GameScopeTag);
+        builder.RegisterType<global::Sample.WindowsLauncher>().As<global::Euterpe.Abstractions.IPlatformLauncher>().SingleInstance();
         #pragma warning restore CA1416
     }
 }

@@ -85,7 +85,7 @@ public sealed class ServiceExtensionsGenerator : IIncrementalGenerator
         {
             foreach (var viewModel in viewModels)
             {
-                cb.AppendLine($"builder.RegisterType<{viewModel}>().PropertiesAutowired().{lifetime};");
+                cb.AppendLine($"builder.RegisterType<{viewModel}>().{lifetime};");
             }
         }
     }

@@ -68,7 +68,7 @@ public sealed class PlatformServicesGenerator : IIncrementalGenerator
                     var lifetime = registration.IsAppSingleton
                         ? "SingleInstance()"
                         : "InstancePerMatchingLifetimeScope(global::Euterpe.IocContainer.GameScopeTag)";
-                    cb.AppendLine($"builder.RegisterType<{registration.ImplementationFullName}>().As<{registration.ContractFullName}>().PropertiesAutowired().{lifetime};");
+                    cb.AppendLine($"builder.RegisterType<{registration.ImplementationFullName}>().As<{registration.ContractFullName}>().{lifetime};");
                 }
 
                 cb.AppendLine("#pragma warning restore CA1416");

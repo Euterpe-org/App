@@ -101,20 +101,20 @@ public static class CoreServiceExtensions
                 return engine;
             }).SingleInstance();
 
-            builder.RegisterType<AppDownloadManager>().As<IAppDownloadManager>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<AppLocalService>().As<IAppLocalService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<AppSettingService>().As<IAppSettingService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<ArchiveService>().As<IArchiveService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<AudioPlayerService>().As<IAudioPlayerService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<AuthService>().As<IAuthService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<CrashLogUploadService>().As<ICrashLogUploadService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<FileSystemService>().As<IFileSystemService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<ImageCacheService>().As<IRemoteImageLoader>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<JsonSerializationService>().As<IJsonSerializationService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<MessagePackSerializationService>().As<IMessagePackSerializationService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<LoopbackCallbackListener>().As<ILoopbackCallbackListener>().PropertiesAutowired().InstancePerDependency().ExternallyOwned();
-            builder.RegisterType<TelemetryService>().As<ITelemetryService>().PropertiesAutowired().SingleInstance();
-            builder.RegisterType<VdfSerializationService>().As<IVdfSerializationService>().PropertiesAutowired().SingleInstance();
+            builder.RegisterType<AppDownloadManager>().As<IAppDownloadManager>().SingleInstance();
+            builder.RegisterType<AppLocalService>().As<IAppLocalService>().SingleInstance();
+            builder.RegisterType<AppSettingService>().As<IAppSettingService>().SingleInstance();
+            builder.RegisterType<ArchiveService>().As<IArchiveService>().SingleInstance();
+            builder.RegisterType<AudioPlayerService>().As<IAudioPlayerService>().SingleInstance();
+            builder.RegisterType<AuthService>().As<IAuthService>().SingleInstance();
+            builder.RegisterType<CrashLogUploadService>().As<ICrashLogUploadService>().SingleInstance();
+            builder.RegisterType<FileSystemService>().As<IFileSystemService>().SingleInstance();
+            builder.RegisterType<ImageCacheService>().As<IRemoteImageLoader>().SingleInstance();
+            builder.RegisterType<JsonSerializationService>().As<IJsonSerializationService>().SingleInstance();
+            builder.RegisterType<MessagePackSerializationService>().As<IMessagePackSerializationService>().SingleInstance();
+            builder.RegisterType<LoopbackCallbackListener>().As<ILoopbackCallbackListener>().InstancePerDependency().ExternallyOwned();
+            builder.RegisterType<TelemetryService>().As<ITelemetryService>().SingleInstance();
+            builder.RegisterType<VdfSerializationService>().As<IVdfSerializationService>().SingleInstance();
         }
 
         public void RegisterPerGameCoreServices(GameId activeGame)
@@ -131,27 +131,27 @@ public static class CoreServiceExtensions
 
             builder.RegisterType<SetupState>().AsSelf().InstancePerLifetimeScope();
 
-            builder.RegisterType<ChartLocalService>().As<IChartLocalService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<ChartManageService>().As<IChartManageService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<DependencyAcquireService>().As<IDependencyAcquireService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GameDownloadManager>().As<IGameDownloadManager>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GameLaunchService>().As<IGameLaunchService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GameLocalService>().As<IGameLocalService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GamePathService>().As<IGamePathService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GameSettingService>().As<IGameSettingService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<ModLocalService>().As<IModLocalService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<ModManageService>().As<IModManageService>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<GameShareService>().As<IGameShareService>().PropertiesAutowired().InstancePerLifetimeScope();
+            builder.RegisterType<ChartLocalService>().As<IChartLocalService>().InstancePerLifetimeScope();
+            builder.RegisterType<ChartManageService>().As<IChartManageService>().InstancePerLifetimeScope();
+            builder.RegisterType<DependencyAcquireService>().As<IDependencyAcquireService>().InstancePerLifetimeScope();
+            builder.RegisterType<GameDownloadManager>().As<IGameDownloadManager>().InstancePerLifetimeScope();
+            builder.RegisterType<GameLaunchService>().As<IGameLaunchService>().InstancePerLifetimeScope();
+            builder.RegisterType<GameLocalService>().As<IGameLocalService>().InstancePerLifetimeScope();
+            builder.RegisterType<GamePathService>().As<IGamePathService>().InstancePerLifetimeScope();
+            builder.RegisterType<GameSettingService>().As<IGameSettingService>().InstancePerLifetimeScope();
+            builder.RegisterType<ModLocalService>().As<IModLocalService>().InstancePerLifetimeScope();
+            builder.RegisterType<ModManageService>().As<IModManageService>().InstancePerLifetimeScope();
+            builder.RegisterType<GameShareService>().As<IGameShareService>().InstancePerLifetimeScope();
 
             // Setup Steps
-            builder.RegisterType<ChartingToolStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<DotNetRuntimeStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<DotNetSdkStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<EnvVariableStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<EssentialModsStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<MelonLoaderStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<ModTemplateStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
-            builder.RegisterType<UninstallConflictsStep>().As<ISetupStep>().PropertiesAutowired().InstancePerLifetimeScope();
+            builder.RegisterType<ChartingToolStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<DotNetRuntimeStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<DotNetSdkStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<EnvVariableStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<EssentialModsStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<MelonLoaderStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<ModTemplateStep>().As<ISetupStep>().InstancePerLifetimeScope();
+            builder.RegisterType<UninstallConflictsStep>().As<ISetupStep>().InstancePerLifetimeScope();
         }
     }
 }
